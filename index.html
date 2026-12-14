@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B1 ENGLISH MASTERY – MATÍAS GÓMEZ | Colegio San Tarsicio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .academic-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+    }
+    .nav-tab.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .module-pill.active {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP ACADEMIC NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center font-display font-extrabold text-lg shadow">
+          B1
+        </div>
+        <div>
+          <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-blue-700">
+            <span>Colegio San Tarsicio</span>
+            <span>•</span>
+            <span>7th Grade · CEFR B1</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">B1 ENGLISH MASTERY – MATÍAS GÓMEZ</h1>
+        </div>
+      </div>
+
+      <!-- Primary Mode Switcher -->
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button onclick="switchMainView('curriculum')" id="nav-curriculum" class="nav-tab active text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-200 transition cursor-pointer">
+          🗺️ Notebook Map
+        </button>
+        <button onclick="switchMainView('revision')" id="nav-revision" class="nav-tab text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+          📚 Mode 1: Revision Lab
+        </button>
+        <button onclick="switchMainView('exam')" id="nav-exam" class="nav-tab text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+          📝 Mode 2: Formal Exam (100 Marks)
+        </button>
+        <button onclick="switchMainView('report')" id="nav-report" class="nav-tab text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+          📊 Student Report
+        </button>
+        <button onclick="openTeacherGate()" id="nav-teacher" class="text-xs font-bold px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 transition cursor-pointer">
+          🔐 Teacher Key & PDFs
+        </button>
+      </nav>
+    </div>
+
+    <!-- Global Revision & Exam Progress Strip -->
+    <div class="bg-slate-900 text-white px-4 sm:px-6 py-1.5 text-xs">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <span class="text-slate-300">Student: <strong class="text-white">Matías Gómez Uribe</strong> (7th Grade)</span>
+          <span class="hidden sm:inline text-slate-500">|</span>
+          <span class="hidden sm:inline text-amber-300 font-semibold">Primary Source: Verified Notebook (Aug–Oct 2026) + Term 1 Diagnostic</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span>Revision Mastery: <strong id="globalRevPct" class="text-emerald-400">0%</strong></span>
+          <span>Exam Status: <strong id="globalExamStatus" class="text-cyan-300">Not Submitted</strong></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== VIEW 1: VERIFIED NOTEBOOK CURRICULUM MAP ==================== -->
+    <section id="view-curriculum" class="fade-in space-y-6">
+      <div class="academic-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-blue-700">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full">Step 1 · Primary Curriculum Verification</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Matías Gómez's Verified Notebook Curriculum Map</h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-3xl">
+              Every page of Matías's notebook (<strong>18/08/26 – 28/10/26</strong>) and his <strong>First Term Evaluation (22/09/26)</strong> has been audited. In addition to the 8 preliminary units, two critical notebook units—<strong>Gerunds & Collocations (14/09/26)</strong> and <strong>Reference & Cohesion (22/10/26)</strong>—were documented in his notes and are fully integrated into this programme.
+            </p>
+          </div>
+          <button onclick="switchMainView('revision')" class="bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm px-5 py-3 rounded-xl shadow transition cursor-pointer whitespace-nowrap self-start">
+            Start Mode 1: Revision Lab →
+          </button>
+        </div>
+
+        <!-- Diagnostic Insights from Term 1 Exam -->
+        <div class="mt-6 bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm">
+          <h3 class="font-extrabold text-amber-900 mb-1.5">🎯 Priority Diagnostic Focus Areas (Identified from Matías's First Term Evaluation)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-amber-950">
+            <div class="bg-white/80 p-3 rounded-lg border border-amber-200">
+              <strong>1. Grammar & Question Formation:</strong> Distinguishing Present Simple vs. Present Continuous (stative verbs like <em>believe, know, think</em>), irregular Past Simple forms (<em>made, kept, met, told</em>), and forming <em>Wh-</em> object vs. subject questions (<em>Who did you call? / What time did they arrive?</em>).
+            </div>
+            <div class="bg-white/80 p-3 rounded-lg border border-amber-200">
+              <strong>2. Precision Vocabulary:</strong> Differentiating <em>shy vs. extrovert</em>, <em>exhausted vs. tired</em>, <em>freezing vs. cold</em>, <em>careful vs. organized</em>, and physical appearance descriptors (<em>slim, muscular, round face, bushy eyebrows, curly hair, freckles, blonde, beard</em>).
+            </div>
+            <div class="bg-white/80 p-3 rounded-lg border border-amber-200">
+              <strong>3. Narrative Structure & Linkers:</strong> Organizing stories into 3 clear paragraphs (<em>Exposition, Action, Resolution</em>) with accurate past tenses and varied sequence/comment linkers (<em>Suddenly, Luckily, Unfortunately, In the end</em>).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 Verified Curriculum Units Grid -->
+      <div id="curriculumCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: MODE 1 – INTERACTIVE REVISION LAB ==================== -->
+    <section id="view-revision" class="hidden fade-in space-y-5">
+      <div class="academic-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Mode 1 · Guided & Independent Practice</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Interactive B1 Notebook Revision Lab</h2>
+          </div>
+          <p class="text-xs text-slate-600 max-w-md">Study the notebook rules, inspect positive/negative structures and common traps, use hints if needed, and verify your answers with immediate corrective feedback.</p>
+        </div>
+
+        <!-- Module Selector Pills (Modules A through I) -->
+        <div id="revisionModuleTabs" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Active Module Workspace -->
+      <div id="revisionModuleWorkspace" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: MODE 2 – FORMAL B1 EXAMINATION (100 MARKS) ==================== -->
+    <section id="view-exam" class="hidden fade-in space-y-6">
+      <!-- Formal Examination Header -->
+      <div class="academic-card rounded-2xl p-6 sm:p-8 border-t-4 border-t-slate-900">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-slate-500">Colegio San Tarsicio · Secondary English Department</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">MATÍAS GÓMEZ – B1 ENGLISH PROFICIENCY ASSESSMENT</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Cambridge B1 Preliminary (PET) &amp; IELTS-Inspired Task Formats Adapted to CEFR B1 Level</p>
+          </div>
+          <div class="bg-slate-900 text-white rounded-xl p-4 text-xs space-y-1 shrink-0">
+            <p><span class="text-slate-400">Student:</span> <strong>Matías Gómez</strong></p>
+            <p><span class="text-slate-400">Grade / Level:</span> <strong>7th Grade · CEFR B1</strong></p>
+            <p><span class="text-slate-400">Recommended Time:</span> <strong>120–150 mins</strong></p>
+            <p><span class="text-slate-400">Total Marks:</span> <strong class="text-amber-400">100 Marks</strong></p>
+          </div>
+        </div>
+
+        <!-- Examination Rules & Live Progress -->
+        <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="space-y-1 text-slate-700">
+            <p><strong>Formal Assessment Conditions:</strong> Complete all five sections independently. Hints and answer keys are locked during the examination. Audio scripts remain hidden until after you submit.</p>
+            <p class="text-slate-500"><strong>Mark Allocation:</strong> Section 1 Reading (20) · Section 2 Use of English (25) · Section 3 Writing (20) · Section 4 Listening (20) · Section 5 Speaking (15) = <strong>100 Marks</strong>.</p>
+          </div>
+          <div class="shrink-0 text-right">
+            <span class="block font-extrabold text-blue-700 text-sm" id="examCompletionCount">0 / 48 items answered</span>
+            <span class="text-[11px] text-slate-500">Auto-saved locally</span>
+          </div>
+        </div>
+
+        <!-- Section Quick Jump Tabs -->
+        <div class="mt-4 flex flex-wrap gap-2 text-xs font-bold">
+          <button onclick="scrollToExamSection('examSec1')" class="bg-blue-50 hover:bg-blue-100 text-blue-800 px-3 py-1.5 rounded-lg border border-blue-200 cursor-pointer">Section 1: Reading (20m)</button>
+          <button onclick="scrollToExamSection('examSec2')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 px-3 py-1.5 rounded-lg border border-indigo-200 cursor-pointer">Section 2: Use of English (25m)</button>
+          <button onclick="scrollToExamSection('examSec3')" class="bg-purple-50 hover:bg-purple-100 text-purple-800 px-3 py-1.5 rounded-lg border border-purple-200 cursor-pointer">Section 3: Writing (20m)</button>
+          <button onclick="scrollToExamSection('examSec4')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-lg border border-emerald-200 cursor-pointer">Section 4: Listening (20m)</button>
+          <button onclick="scrollToExamSection('examSec5')" class="bg-amber-50 hover:bg-amber-100 text-amber-800 px-3 py-1.5 rounded-lg border border-amber-200 cursor-pointer">Section 5: Speaking (15m)</button>
+        </div>
+      </div>
+
+      <!-- Exam Sections Container -->
+      <div id="formalExamContainer" class="space-y-6"></div>
+
+      <!-- Submit Exam Banner -->
+      <div class="academic-card rounded-2xl p-6 bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-amber-400">Ready to Submit Your Formal B1 Assessment?</h3>
+          <p class="text-xs text-slate-300 mt-0.5">Once submitted, objective sections (Reading, Use of English, Listening) are scored automatically, and your Writing & Speaking rubrics open for final scoring.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="downloadStudentExamPDF()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-4 py-3 rounded-xl cursor-pointer">
+            📥 Download Exam Paper (PDF)
+          </button>
+          <button onclick="submitFormalExam()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl shadow-lg cursor-pointer">
+            ✅ Submit Formal Examination
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: STUDENT PERFORMANCE & REVISION REPORT ==================== -->
+    <section id="view-report" class="hidden fade-in space-y-6">
+      <div id="studentReportContainer"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: TEACHER ANSWER KEY, SCRIPTS, RUBRICS & PDF EXPORT ==================== -->
+    <section id="view-teacher" class="hidden fade-in space-y-6">
+      <div id="teacherPortalContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- TEACHER ACCESS GATE MODAL -->
+  <div id="teacherGateModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900">🔐 Teacher Verification</h3>
+        <button onclick="document.getElementById('teacherGateModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 font-bold cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 mb-3">
+        To protect examination integrity, the Answer Key, Listening Audio Scripts, Analytic Rubrics, and Remedial Plan are restricted to the teacher.
+      </p>
+      <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Enter Teacher Access PIN (Default: <code class="bg-slate-100 px-1.5 py-0.5 rounded">TEACHER2026</code>)</label>
+      <input id="teacherPinInput" type="password" placeholder="Enter PIN..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm font-bold mb-2 focus:outline-none focus:border-blue-600" />
+      <p id="teacherPinError" class="hidden text-xs font-bold text-red-600 mb-2">Incorrect PIN. Use TEACHER2026 to unlock the Teacher Portal.</p>
+      <button onclick="verifyTeacherPin()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm py-2.5 rounded-xl cursor-pointer">
+        Unlock Teacher Answer Key & PDFs
+      </button>
+    </div>
+  </div>
+
+  <!-- HIDDEN PRINT/PDF CONTAINERS FOR CLEAN EXPORT -->
+  <div id="pdfExportStaging" class="hidden"></div>
+
+  <!-- ==================== JAVASCRIPT CURRICULUM, REVISION & ASSESSMENT ENGINE ==================== -->
+  <script>
+    /* ==========================================================================
+       1. VERIFIED NOTEBOOK CURRICULUM MAP (9 DOCUMENTED UNITS)
+       ========================================================================== */
+    const CURRICULUM_UNITS = [
+      {
+        unit: 'UNIT 1',
+        date: 'Notebook p. 1–2 (18/08/26) & Exam Task 4–5',
+        title: 'Vocabulary & Description (Personality & Physical Appearance)',
+        topics: [
+          'Adjectives: Words that describe or characterize people, objects, animals, places, or things (nouns).',
+          'Notebook Personality Bank: funny/humorist, caring, outgoing, honest, selfish, angry, talkative, shy, polite, argumentative, helpful.',
+          'Physical Appearance (Exam Task 5): slim, muscular, round face, bushy eyebrows, curly hair, freckles, blonde hair, beard.',
+          'Contextual Nuance (Exam Task 4): helpful vs. kind, careful vs. organized, exhausted vs. tired, ambitious, independent, frightened, competitive, delighted, freezing.'
+        ]
+      },
+      {
+        unit: 'UNIT 2',
+        date: 'Notebook p. 4 (20/08/26)',
+        title: 'Descriptive Paragraph Writing',
+        topics: [
+          'Definition: A unit of text that presents and develops details and facts about people, objects, places, animals, etc.',
+          'Topic Sentence: First sentence in the paragraph which presents the topic and sets the tone of the text.',
+          'Supporting Details: Explanatory elements that support the main idea (facts, features, identity objects, personality traits).',
+          'Concluding Sentence: Final sentence of the paragraph that restates the main idea of the text.'
+        ]
+      },
+      {
+        unit: 'UNIT 3',
+        date: 'Notebook p. 4 (20/08/26)',
+        title: 'Linking and Transition Words',
+        topics: [
+          'Addition: In addition, Moreover, Also, Additionally.',
+          'Contrast: But, However, In contrast.',
+          'Sequence: First, Second, Third, Next, Then.',
+          'Examples: For instance, For example, Such as.'
+        ]
+      },
+      {
+        unit: 'UNIT 4',
+        date: 'Notebook p. 5 (24/08/26) & Exam Task 1–2',
+        title: 'Present Simple & Adverbs of Frequency',
+        topics: [
+          'Uses: Habits, routines, facts, general truths, and scheduled events.',
+          'Structure: S + base verb (+ s/es for He/She/It); Negative: don’t / doesn’t + base verb; Questions: Do / Does + S + base verb.',
+          'Adverbs of Frequency: always, usually, often, sometimes, seldom, rarely, never (before main verbs; after verb "to be": "I am always on time for school").',
+          'Subject vs. Object Wh- Questions (Exam Task 2): Who called Maria? vs. Who did you call?'
+        ]
+      },
+      {
+        unit: 'UNIT 5',
+        date: 'Notebook p. 5 (24/08/26)',
+        title: 'Present Continuous vs. Present Simple',
+        topics: [
+          'Uses: Actions happening at the moment ("I am painting my room now"), temporary situations ("this term / these days"), and short-term plans.',
+          'Structure: S + am / is / are + V-ing; Negative: am not / isn’t / aren’t + V-ing.',
+          'Stative Verbs Rule: Verbs of thought/belief/possession (believe, know, want) stay in Present Simple even now.'
+        ]
+      },
+      {
+        unit: 'UNIT 6',
+        date: 'Notebook p. 6–7 (25/08/26)',
+        title: 'Past Continuous, Simple Past, Used to & Would',
+        topics: [
+          'Past Continuous (S + was/were + V-ing): Ongoing past action interrupted by Simple Past ("I was doing my homework when the doorbell rang"), simultaneous actions ("I was reading a book, and she was playing with our cat"), story atmosphere, and annoying habits with always ("He was always mocking my short hair").',
+          'Simple Past: Finished past events with past time expressions (yesterday, last week, in 2005; "Spain won the championship", "Last week we went to Paris").',
+          'Used to & Would: Past routines/habits ("When I was a kid, I would play soccer a lot in the afternoons"; S + used to + base verb).'
+        ]
+      },
+      {
+        unit: 'UNIT 7',
+        date: 'Notebook p. 3 & p. 8 (01/09/26) & Exam Writing',
+        title: 'Narrative / Story Writing',
+        topics: [
+          'Definition: A narrative text using past tenses to show what happened, who was involved, where, and when.',
+          '3-Paragraph Structure + Title: 1. Exposition (characters, setting: place & time, problematic situation), 2. Action (develops problem, set of actions, quoting dialogues/messages), 3. Resolution (solution/ending).',
+          'Perspective & Tone: 1st or 3rd person; mysterious, funny, or friendly tone; connectors (First, Then, Suddenly, After that, Finally, In the end; Luckily, Unfortunately).'
+        ]
+      },
+      {
+        unit: 'UNIT 8',
+        date: 'Notebook p. 9 (14/09/26) – Verified Additional Unit',
+        title: 'Gerunds (Preposition + V-ing) & Collocations',
+        topics: [
+          'Preposition + Verb-ing (Method & Time): by standing on a chair, by turning a key, before going to bed, after travelling, without anybody telling me, get into trouble for being late.',
+          'Notebook Collocations: advantages/disadvantages of + V-ing, intention of + V-ing ("I have no intention of applying for the job"), intend to + base verb, good/bad at + V-ing ("Helen is good at memorising names"), chance of + V-ing, instead of + V-ing.'
+        ]
+      },
+      {
+        unit: 'UNIT 9',
+        date: 'Notebook p. 10–11 (22/10/26 & 28/10/26) – Verified Additional Units',
+        title: 'Reference & Cohesion + Four Future Forms',
+        topics: [
+          'Reference & Cohesion ("Missing Text Mystery"): Personal pronouns (she, he, it, they), Possessives (my, his, their), Demonstratives (this, those, this problem), Substitution (one/ones), Anaphoric (points backward: "Lucy lost her phone. She looked...") vs. Cataphoric (points forward: "When she arrived, Maria called...").',
+          'Four Documented Future Forms: (1) Will + base verb (predictions based on opinion / likely situations), (2) Present Simple (scheduled activities), (3) Present Continuous (short-term future plans: "She is meeting her friend later in the park"), (4) Be going to + base verb (long-term future plans: "They are going to buy a house someday").'
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       2. PHASE ONE: 9 INTERACTIVE REVISION MODULES (MODULES A – I)
+       ========================================================================== */
+    const REVISION_MODULES = [
+      {
+        id: 'A',
+        code: 'Module A',
+        title: 'Vocabulary Masterclass: Personality & Appearance',
+        notebookRef: 'Notebook p. 1–2 (18/08/26) & Exam Tasks 4–5',
+        explanation: 'Adjectives describe or characterize people, objects, animals, places, or things (nouns). At B1 level, we distinguish precise personality traits (e.g., helpful vs. selfish, argumentative vs. polite, shy vs. outgoing) and physical appearance descriptors (slim, muscular, round face, bushy eyebrows, curly hair, freckles, blonde, beard).',
+        rules: [
+          'Adjectives come BEFORE nouns ("an outgoing student", "curly hair") or AFTER linking verbs like be, look, feel ("Ethan looks confident").',
+          'Do not confuse opposite pairs: shy (nervous with others) ≠ extrovert/outgoing (sociable and wants new friends).',
+          'Intensity adjectives replace basic words: exhausted = very tired; freezing = very cold; delighted = very happy.'
+        ],
+        structures: [
+          'Positive: Subject + be / look + adjective ("Helen is helpful and polite.")',
+          'Negative: Subject + isn’t / aren’t + adjective ("He isn’t selfish; he always shares.")',
+          'Appearance: Subject + has / have + adjective + noun ("He has bushy eyebrows and short blonde hair.")'
+        ],
+        examples: {
+          positive: 'Lena stayed after class to explain the homework, so she is very helpful. / Ethan has a slim, athletic build and freckles across his nose.',
+          negative: 'Noah did not ask adults for help on the trip; he isn’t dependent, he is independent.'
+        },
+        commonMistake: 'Confusing "shy" with "extrovert" or writing Spanish-influenced spellings (*musculer, *extrovert for shy). Remember: someone uncomfortable with others is SHY.',
+        vocabBank: ['argumentative (often argues/disagrees)', 'selfish (cares only about oneself)', 'helpful (willing to help)', 'outgoing (sociable, wants new friends)', 'caring (kind and supportive)', 'bushy eyebrows', 'freckles', 'exhausted', 'freezing'],
+        guidedPrompt: 'Guided Practice: Complete with the exact notebook/exam adjective: (1) Someone who often argues and disagrees with people is __________. (2) Small brown spots across the nose are called __________.',
+        guidedHint: 'Check Notebook p. 1 ("someone who often argues...") and Exam Task 5 ("small brown spots across his nose").',
+        guidedAnswer: '1. argumentative | 2. freckles',
+        quiz: [
+          {
+            q: '1. Someone who cares only about himself or herself and never shares is...',
+            options: ['caring', 'selfish', 'polite', 'helpful'],
+            ans: 1,
+            hint: 'Notebook p. 1 definition: "to care only of oneself".',
+            feedback: '"Selfish" means caring only about oneself. "Caring" and "helpful" are positive opposites.'
+          },
+          {
+            q: '2. Maya carried heavy boxes for three hours without resting and could hardly lift her bag. She was...',
+            options: ['sleepy', 'exhausted', 'chilly', 'ambitious'],
+            ans: 1,
+            hint: 'Choose the strong B1 adjective meaning "extremely tired".',
+            feedback: '"Exhausted" accurately expresses extreme physical tiredness after hard work.'
+          },
+          {
+            q: '3. Choose the correct physical description word: "His face is almost as wide as it is long, so it has a ______ shape."',
+            options: ['slim', 'round', 'curly', 'blonde'],
+            ans: 1,
+            hint: 'A face as wide as it is long is circular in shape.',
+            feedback: '"Round" describes a circular face shape, whereas "slim" describes body build and "curly" describes hair.'
+          },
+          {
+            q: '4. Which word describes someone who is nervous and uncomfortable around other people?',
+            options: ['outgoing', 'talkative', 'shy', 'competitive'],
+            ans: 2,
+            hint: 'Opposite of outgoing/sociable.',
+            feedback: '"Shy" describes someone who feels nervous with other people. In the First Term Exam, writing "extrovert" was the opposite meaning.'
+          }
+        ]
+      },
+      {
+        id: 'B',
+        code: 'Module B',
+        title: 'Descriptive Paragraph Structure',
+        notebookRef: 'Notebook p. 4 (20/08/26)',
+        explanation: 'A descriptive paragraph is a unit of text that presents and develops details and facts about people, objects, places, or animals. Every well-organized paragraph has three clear parts: a Topic Sentence, Supporting Details, and a Concluding Sentence.',
+        rules: [
+          '1. Topic Sentence: The first sentence in the paragraph; it presents the topic and sets the tone of the text.',
+          '2. Supporting Details: Explanatory elements (facts, features, appearance, personality, identity objects) that develop the main idea.',
+          '3. Concluding Sentence: The final sentence of the paragraph; it restates the main idea in fresh words without introducing a brand-new topic.'
+        ],
+        structures: [
+          'Topic Sentence: [Subject] + is + [general impression / main idea].',
+          'Supporting Sentences (3–5 sentences): Facts + descriptive adjectives + specific examples.',
+          'Concluding Sentence: Overall / For these reasons, + [restated main idea].'
+        ],
+        examples: {
+          positive: 'Topic: "My bedroom is my favourite place to study and relax." → Conclusion: "Overall, my room is a peaceful space where I always feel comfortable."',
+          negative: 'Irrelevant detail (Avoid!): Adding "My brother plays basketball on Tuesdays" inside a paragraph describing your bedroom.'
+        },
+        commonMistake: 'Writing a list of disconnected sentences without a clear Topic Sentence or ending abruptly without a Concluding Sentence.',
+        vocabBank: ['topic sentence', 'sets the tone', 'supporting details', 'explanatory elements', 'concluding sentence', 'restates the main idea'],
+        guidedPrompt: 'Guided Practice: Identify which sentence does NOT belong in a paragraph whose Topic Sentence is "My dog Max is a friendly and energetic pet": (A) He greets every visitor at the door. (B) He loves running in the park every afternoon. (C) My school starts at 7:00 a.m.',
+        guidedHint: 'Which sentence has no connection to Max’s personality or energy?',
+        guidedAnswer: 'Sentence (C) is irrelevant because it talks about school schedules instead of Max.',
+        quiz: [
+          {
+            q: '1. According to your notebook, what are the two jobs of a Topic Sentence?',
+            options: ['It gives all the small examples and ends the text.', 'It presents the topic and sets the tone of the text.', 'It lists every linking word in the paragraph.', 'It introduces a completely new subject at the end.'],
+            ans: 1,
+            hint: 'Check Notebook p. 4: "First sentence in the paragraph which..."',
+            feedback: 'The Topic Sentence opens the paragraph, presents the topic, and sets the tone for all supporting details.'
+          },
+          {
+            q: '2. Which sentence is the best Concluding Sentence for a paragraph about Cartagena?',
+            options: ['First, Cartagena has historic stone walls.', 'In addition, the weather is hot and sunny.', 'All in all, Cartagena is a wonderful city full of history and beauty.', 'My cousin lives in Medellín.'],
+            ans: 2,
+            hint: 'Look for the sentence that summarizes and restates the main idea at the end.',
+            feedback: '"All in all, Cartagena is a wonderful city..." summarizes the paragraph and restates the main idea naturally.'
+          },
+          {
+            q: '3. Which detail is IRRELEVANT to the topic sentence "My grandmother is a creative and generous person"?',
+            options: ['She paints colourful landscapes in her free time.', 'Moreover, she always bakes cakes for our neighbours.', 'Bogotá is the capital city of Colombia.', 'For example, she makes handmade gifts for everyone’s birthday.'],
+            ans: 2,
+            hint: 'Find the sentence that does not describe the grandmother.',
+            feedback: 'A general geography fact about Bogotá does not support the topic sentence about the grandmother.'
+          }
+        ]
+      },
+      {
+        id: 'C',
+        code: 'Module C',
+        title: 'Linking and Transition Words',
+        notebookRef: 'Notebook p. 4 (20/08/26)',
+        explanation: 'Linking words connect sentences and show logical relationships between ideas: Addition, Contrast, Sequence, and Examples.',
+        rules: [
+          'Addition (In addition, Moreover, Also, Additionally): Add extra supporting facts or characteristics.',
+          'Contrast (But, However, In contrast): Show differences or opposite ideas.',
+          'Sequence (First, Second, Third, Next, Then): Organize ideas or actions in logical order.',
+          'Examples (For instance, For example, Such as): Give concrete examples to support a detail.'
+        ],
+        structures: [
+          'Sentence starter + comma: "In addition, / Moreover, / However, / In contrast, / For example, / First, + Subject + Verb."',
+          'Mid-sentence: "Clause 1, but Clause 2." | "Noun phrase, such as item 1 and item 2."'
+        ],
+        examples: {
+          positive: 'He is very quiet, but he is extremely friendly. / She enjoys outdoor activities, such as hiking and cycling.',
+          negative: 'Incorrect: "In addition she is creative." (Missing comma after "In addition").'
+        },
+        commonMistake: 'Using "such as" to start a new sentence with a verb, or forgetting the comma after "However," and "Moreover,".',
+        vocabBank: ['In addition', 'Moreover', 'Also', 'Additionally', 'But', 'However', 'In contrast', 'First / Second / Third', 'Next / Then', 'For instance', 'For example', 'Such as'],
+        guidedPrompt: 'Guided Practice: Choose the best linker: "Downtown Bogotá is noisy and crowded. __________, the mountain trails are peaceful and quiet."',
+        guidedHint: 'We are comparing two opposite places at the start of a new sentence.',
+        guidedAnswer: 'In contrast, (or However,)',
+        quiz: [
+          {
+            q: '1. Which group of linkers is used for ADDITION in your notebook?',
+            options: ['But, However, In contrast', 'In addition, Moreover, Also, Additionally', 'For instance, For example, Such as', 'First, Second, Third, Next, Then'],
+            ans: 1,
+            hint: 'These four expressions add another characteristic or fact.',
+            feedback: 'In addition, Moreover, Also, and Additionally all express addition.'
+          },
+          {
+            q: '2. Complete the sentence: "The national park protects rare animals, ______ spectacled bears and Andean condors."',
+            options: ['however', 'moreover', 'such as', 'first'],
+            ans: 2,
+            hint: 'Used directly before noun examples without a comma after it.',
+            feedback: '"Such as" introduces specific noun examples directly inside a sentence.'
+          },
+          {
+            q: '3. Identify the sentence with CORRECT punctuation and meaning:',
+            options: ['The test was difficult, but we passed it.', 'The test was difficult, however we passed it.', 'In contrast the village is quiet.', 'She likes sports, for example tennis and swimming.'],
+            ans: 0,
+            hint: '"But" joins two clauses inside one sentence after a comma.',
+            feedback: '", but" correctly joins two contrasting clauses in one sentence. "However" requires a period/semicolon before it and a comma after it.'
+          }
+        ]
+      },
+      {
+        id: 'D',
+        code: 'Module D',
+        title: 'Present Simple vs. Present Continuous',
+        notebookRef: 'Notebook p. 5 (24/08/26) & Exam Tasks 1–2',
+        explanation: 'Present Simple describes routines, habits, facts, and scheduled events. Present Continuous describes actions happening at the moment ("now"), temporary situations ("this term / these days"), and short-term future plans.',
+        rules: [
+          'Present Simple: I/You/We/They + base verb ("play"); He/She/It + verb + -s/-es ("plays"). Negative: don’t / doesn’t + base verb. Questions: Do / Does + S + base verb?',
+          'Adverbs of Frequency (always, usually, often, sometimes, seldom, rarely, never): Go BEFORE main verbs ("I sometimes play videogames at night") and AFTER verb "to be" ("I am always on time for school").',
+          'Present Continuous: S + am/is/are + V-ing ("I am painting my room now").',
+          'Stative Verbs (believe, know, want, like): Do NOT take -ing even when talking about now ("They don’t believe...").'
+        ],
+        structures: [
+          'Present Simple Question: "Do you usually sing at parties?" / "Who did you call?" (Past) vs. "Where do you live?"',
+          'Present Continuous: "This term, many students are becoming more independent."'
+        ],
+        examples: {
+          positive: 'I sometimes play videogames at night. / My best friend isn’t spending much time online these days.',
+          negative: 'Incorrect: "They aren’t believing everyone..." → Correct: "They don’t believe everyone..."'
+        },
+        commonMistake: 'In Exam Task 1, using Past Simple ("didn’t spend / made") with present time markers ("these days / this term"), or confusing subject vs. object questions in Exam Task 2.',
+        vocabBank: ['always (100%)', 'usually', 'often', 'sometimes', 'seldom / rarely', 'never (0%)', 'these days / this term', 'at the moment / now'],
+        guidedPrompt: 'Guided Practice: Fix the verb tense: "This term, many students ________ (become) more independent, and my best friend ________ (not/spend) much time online these days."',
+        guidedHint: '"This term" and "these days" describe temporary situations happening around now.',
+        guidedAnswer: 'are becoming / isn’t spending (is not spending)',
+        quiz: [
+          {
+            q: '1. Choose the correct option: "Many teenagers choose hobbies that match their personalities, but they ______ everyone has to enjoy the same activities."',
+            options: ['aren’t believing', 'don’t believe', 'didn’t believed', 'not believe'],
+            ans: 1,
+            hint: '"Believe" is a stative verb expressing a general opinion/fact.',
+            feedback: '"Believe" is a stative verb and uses Present Simple negative ("don’t believe").'
+          },
+          {
+            q: '2. Where does the adverb of frequency go in this notebook sentence?',
+            options: ['I am on time always for school.', 'I always am on time for school.', 'I am always on time for school.', 'Always I am on time for school.'],
+            ans: 2,
+            hint: 'Check Notebook p. 5: Adverbs of frequency go AFTER the verb "to be".',
+            feedback: 'With the verb "to be" (am/is/are), the adverb comes right after the verb: "I am always on time for school."'
+          },
+          {
+            q: '3. Form a question about the underlined object: "I called Maria yesterday morning."',
+            options: ['Who called Maria yesterday morning?', 'Who did you call yesterday morning?', 'Who you called yesterday morning?', 'Did who you call yesterday morning?'],
+            ans: 1,
+            hint: 'In Exam Task 2, "Maria" is the object of "called", so you need the auxiliary "did".',
+            feedback: 'When asking about the object ("Maria"), use Wh- + did + subject + base verb: "Who did you call yesterday morning?"'
+          },
+          {
+            q: '4. "She doesn’t ______ in bed, but right now she ______ a mystery novel."',
+            options: ['reads / reads', 'read / is reading', 'reading / is reading', 'read / reads'],
+            ans: 1,
+            hint: 'After "doesn’t", use the base verb; "right now" requires Present Continuous.',
+            feedback: 'After "doesn’t", always use the base verb ("read"). "Right now" requires "is reading".'
+          }
+        ]
+      },
+      {
+        id: 'E',
+        code: 'Module E',
+        title: 'Past Continuous, Simple Past, Used to & Would',
+        notebookRef: 'Notebook p. 6–7 (25/08/26) & Exam Task 1',
+        explanation: 'Use Simple Past for finished past actions with specific time expressions (yesterday, last week, in 2005). Use Past Continuous (was/were + V-ing) for ongoing actions interrupted by Simple Past, simultaneous actions, story background, and annoying habits with "always". Use "used to" and "would" for past routines/habits.',
+        rules: [
+          'Interrupted Action: Past Continuous ("was/were + V-ing") + when + Simple Past ("I was doing my homework when the doorbell rang").',
+          'Simultaneous Actions: Two Past Continuous actions ("I was reading a book, and she was playing with our cat").',
+          'Annoying Repeated Past Habit: Past Continuous + always ("He was always mocking my short hair").',
+          'Simple Past Irregulars (Exam Task 1): meet → met, know → knew, tell → told, keep → kept, win → won, go → went.',
+          'Used to vs. Would: Both describe repeated past actions ("When I was a kid, I would play soccer a lot in the afternoons"), while "used to" also describes past states ("I used to live in Cali").'
+        ],
+        structures: [
+          'Past Continuous: S + was/were + V-ing | S + wasn’t/weren’t + V-ing | Was/Were + S + V-ing?',
+          'Simple Past: S + past verb | S + didn’t + base verb | Did + S + base verb?',
+          'Used to / Would: S + used to / would + base verb.'
+        ],
+        examples: {
+          positive: 'Last week we went to Paris. / He was wearing his favourite jacket when we met after school.',
+          negative: 'At first, I didn’t know much about him because he rarely spoke in class.'
+        },
+        commonMistake: 'Writing regular -ed endings on irregular verbs (*keeped instead of kept) or forgetting "was/were" in Past Continuous ("He wearing" instead of "He was wearing").',
+        vocabBank: ['yesterday', 'last week / last year', 'in 2005', 'when (interruption)', 'while (ongoing background)', 'used to + base verb', 'would + base verb'],
+        guidedPrompt: 'Guided Practice: Complete using Past Continuous and Simple Past: "One afternoon, he __________ (wear) his favourite jacket when we __________ (meet) after school."',
+        guidedHint: 'The ongoing background action takes "was + V-ing"; the short interrupting event takes Simple Past ("met").',
+        guidedAnswer: 'was wearing / met',
+        quiz: [
+          {
+            q: '1. Complete the notebook example: "I ______ my homework when the doorbell ______."',
+            options: ['did / was ringing', 'was doing / rang', 'was doing / was ringing', 'do / rang'],
+            ans: 1,
+            hint: 'An ongoing action in progress (Past Continuous) interrupted by a sudden action (Simple Past).',
+            feedback: '"I was doing my homework" (ongoing background) interrupted by "when the doorbell rang" (Simple Past).'
+          },
+          {
+            q: '2. Complete with the correct irregular Past Simple: "While we were walking home, he ______ (keep) me from laughing."',
+            options: ['keeped', 'keeps', 'kept', 'was keeping'],
+            ans: 2,
+            hint: 'The irregular past form of "keep" ends in -pt (Exam Task 1 #14).',
+            feedback: '"Kept" is the irregular Simple Past form of "keep" (not *keeped).'
+          },
+          {
+            q: '3. Which sentence correctly expresses a repeated childhood routine from your notebook?',
+            options: ['When I was a kid, I would play soccer a lot in the afternoons.', 'When I was a kid, I would played soccer.', 'When I was a kid, I use to play soccer.', 'When I was a kid, I would have a blue bicycle (state).'],
+            ans: 0,
+            hint: 'Would + base verb is used for repeated past actions.',
+            feedback: '"Would + base verb (play)" expresses repeated past routines. Note: "would" is not used for past states like "have/be".'
+          },
+          {
+            q: '4. "He was always mocking my short hair!" What does Past Continuous + "always" express here?',
+            options: ['A future arrangement', 'An annoying repeated action in the past', 'A general scientific fact', 'A scheduled timetable'],
+            ans: 1,
+            hint: 'Check Notebook p. 6: fourth use of Past Continuous.',
+            feedback: 'Past Continuous with "always" expresses a repeated, irritating habit in the past.'
+          }
+        ]
+      },
+      {
+        id: 'F',
+        code: 'Module F',
+        title: 'Narrative / Story Writing',
+        notebookRef: 'Notebook p. 3 & p. 8 (01/09/26) & Exam Writing Task',
+        explanation: 'A story is a narrative text that uses past tenses to show what happened, who was involved, where it happened, and when the situation took place. It is organized with a Title and three clear paragraphs: Exposition, Action, and Resolution.',
+        rules: [
+          'Title: An engaging title that attracts the reader.',
+          'Paragraph 1 – Exposition: Introduces the main characters, setting (place & time), initial situation, and leads into the problem.',
+          'Paragraph 2 – Action: Presents and develops the problem through a sequence of actions, past tenses, and short dialogues/messages.',
+          'Paragraph 3 – Resolution: Concludes the story by solving the problem and sharing a final reaction.'
+        ],
+        structures: [
+          'Sequence Connectors: One day, First, Then, After that, Meanwhile, Suddenly, Finally, In the end.',
+          'Story Comment Adverbs (Exam Key Language Box): Of course, Luckily, Unfortunately.',
+          'Ending Expressions: I was really excited! / What an amazing day!'
+        ],
+        examples: {
+          positive: '"Lilly started her day very happily, unaware of what was coming. First, she packed her favourite backpack... Suddenly, hundreds of cars blocked the road... Luckily, the train was still waiting at the platform!"',
+          negative: 'Writing the entire story as one unpunctuated block without paragraph breaks or past tense control ("she didn’t go without she" → "it didn’t leave without her").'
+        },
+        commonMistake: 'In the First Term Exam story about Lilly, forgetting to divide Exposition, Action, and Resolution into 3 paragraphs, or using subject pronouns after prepositions ("without she" instead of "without her").',
+        vocabBank: ['exposition', 'setting (place & time)', 'action', 'resolution', 'Suddenly', 'Luckily', 'Unfortunately', 'In the end', 'unaware of what was coming'],
+        guidedPrompt: 'Guided Practice: Fix the pronoun and verb in this sentence from Lilly’s story: "She thought the train went without she, but luckily it didn’t go without she."',
+        guidedHint: 'After the preposition "without", use the object pronoun "her", and use "leave" for a train departing.',
+        guidedAnswer: 'She thought the train had left without her, but luckily it didn’t leave without her.',
+        quiz: [
+          {
+            q: '1. Which elements belong in the EXPOSITION paragraph of a story?',
+            options: ['The final solution and ending reaction', 'Main characters, setting (place & time), and the initial situation/problem', 'Only dialogue between two strangers', 'A list of vocabulary definitions'],
+            ans: 1,
+            hint: 'Check Notebook p. 8 under "Exposition".',
+            feedback: 'The Exposition introduces the characters, place, time, and initial problematic situation.'
+          },
+          {
+            q: '2. Choose the best narrative linker: "Lilly was driving smoothly to the station. ______, a massive traffic jam blocked the highway."',
+            options: ['Finally,', 'Suddenly,', 'For example,', 'In addition,'],
+            ans: 1,
+            hint: 'Shows an unexpected, dramatic interruption in the Action paragraph.',
+            feedback: '"Suddenly," signals an unexpected problem or turning point in a narrative.'
+          },
+          {
+            q: '3. Which comment adverb best fits a positive surprise in the Resolution? "______, the train was delayed by ten minutes, so Lilly caught it on time!"',
+            options: ['Unfortunately,', 'Luckily,', 'However,', 'Second,'],
+            ans: 1,
+            hint: 'From the Exam Key Language Box for fortunate events.',
+            feedback: '"Luckily," expresses relief or good fortune when a problem is solved.'
+          }
+        ]
+      },
+      {
+        id: 'G',
+        code: 'Module G',
+        title: 'Gerunds (Preposition + V-ing) & Collocations',
+        notebookRef: 'Notebook p. 9 (14/09/26)',
+        explanation: 'In English, whenever a verb follows a preposition (by, before, after, without, for, of, at), it MUST take the -ing form (Gerund). Notebook p. 9 also documents essential B1 collocations and Cambridge PET sentence transformations.',
+        rules: [
+          'Preposition + Verb-ing (Method & Time): by standing on a chair, by turning a key, before going to bed, after travelling, without anybody telling me, get into trouble for being late.',
+          'intention of + V-ing vs. intend to + base verb: "I don’t intend to apply for the job" = "I have no intention of applying for the job."',
+          'good / bad at + V-ing: "Helen has a good memory for names" = "Helen is good at memorising names."',
+          'Other Notebook Collocations: advantages / disadvantages of + V-ing, chance of + V-ing, instead of + V-ing.'
+        ],
+        structures: [
+          'Method: Subject + verb + by + V-ing ("You start the engine of a car by turning a key.")',
+          'Transformation: "have no intention of + V-ing" ↔ "don’t/doesn’t intend to + base verb".'
+        ],
+        examples: {
+          positive: 'I was able to reach the top shelf by standing on a chair. / Before going to bed, I like to have a hot drink.',
+          negative: 'Double negative error in notebook: "I don’t have no intention..." → Correct: "I have no intention of applying for the job."'
+        },
+        commonMistake: 'Using "to + base verb" after a preposition (*before to go, *good at memorise) or writing a double negative ("don’t have no intention").',
+        vocabBank: ['by standing / by turning (method)', 'before going', 'after travelling', 'without telling', 'advantages/disadvantages of', 'intention of + V-ing', 'intend to + verb', 'good/bad at + V-ing', 'chance of + V-ing', 'instead of + V-ing'],
+        guidedPrompt: 'Guided Practice (PET Transformation): Complete the second sentence so it means the same as the first: "I don’t intend to apply for the job." → "I have no _________________________ for the job."',
+        guidedHint: 'Use "intention of" + the -ing form of "apply".',
+        guidedAnswer: 'intention of applying',
+        quiz: [
+          {
+            q: '1. Complete the notebook sentence: "You start the engine of a car ______ a key."',
+            options: ['by turn', 'by turning', 'for turning', 'to turning'],
+            ans: 1,
+            hint: 'Use "by + V-ing" to express the method of doing something.',
+            feedback: '"By + verb-ing" ("by turning") explains the method or how an action is done.'
+          },
+          {
+            q: '2. Choose the correct preposition and verb form: "Helen is very good ______ names."',
+            options: ['to memorise', 'at memorising', 'of memorising', 'at memorise'],
+            ans: 1,
+            hint: 'Notebook collocation: good / bad + AT + V-ing.',
+            feedback: 'The adjective "good" takes the preposition "at", followed by the gerund "memorising".'
+          },
+          {
+            q: '3. Which sentence correctly uses "instead of"?',
+            options: ['We walked to school instead of take the bus.', 'We walked to school instead of taking the bus.', 'We walked to school instead to taking the bus.', 'We walked to school instead for taking the bus.'],
+            ans: 1,
+            hint: 'Notebook collocation: instead + OF + V-ing.',
+            feedback: '"Instead of" ends with the preposition "of", so the following verb must be in -ing ("taking").'
+          },
+          {
+            q: '4. "It was a long trip, so I was tired after ______."',
+            options: ['travel', 'to travel', 'travelling', 'travelled'],
+            ans: 2,
+            hint: 'After the preposition "after", use V-ing.',
+            feedback: 'Preposition "after" + gerund ("travelling").'
+          }
+        ]
+      },
+      {
+        id: 'H',
+        code: 'Module H',
+        title: 'Reference & Cohesion ("Missing Text Mystery")',
+        notebookRef: 'Notebook p. 10 (22/10/26)',
+        explanation: 'Reference is a word that points to something identifiable in the text or situation. Cohesion refers to the linguistic links that connect parts of a text so ideas flow without unnecessary repetition.',
+        rules: [
+          'Reference Types (Detective’s Clue Toolkit): Personal pronouns (she, he, it, they), Possessives (my, his, their), Demonstratives (this, those, this problem), and Substitution (one / ones).',
+          'Anaphoric Reference (Backward flow): Points backward to something mentioned earlier ("Lucy lost her phone. She looked everywhere for it." → She = Lucy; it = her phone).',
+          'Cataphoric Reference (Forward flow): Points forward before the item is actually identified ("When she arrived, Maria called her friends." → She = Maria).'
+        ],
+        structures: [
+          'Substitution: "Emma bought a new bicycle. I want to buy one too." (one = a bicycle).',
+          'Whole-Idea Reference: "The ticket was too expensive. This problem stopped him from travelling." (this problem = being too expensive).'
+        ],
+        examples: {
+          positive: 'Anaphoric: "Emma bought a bicycle. She uses it every day." | Cataphoric: "When she arrived, Maria called."',
+          negative: 'Unclear reference: Writing "they" when no plural noun was mentioned earlier.'
+        },
+        commonMistake: 'Confusing Anaphoric (points BACK to an earlier noun) with Cataphoric (points FORWARD to a noun later in the sentence).',
+        vocabBank: ['reference', 'cohesion', 'anaphoric reference (backward flow)', 'cataphoric reference (forward flow)', 'personal pronouns', 'possessives', 'demonstratives', 'substitution (one/ones)'],
+        guidedPrompt: 'Guided Practice: In the sentence "When she arrived at the station, Maria called her parents", is "she" anaphoric or cataphoric?',
+        guidedHint: 'Does "she" appear BEFORE or AFTER the name "Maria"?',
+        guidedAnswer: 'Cataphoric reference (it points forward to "Maria").',
+        quiz: [
+          {
+            q: '1. In "Lucy lost her phone. She looked for it under the desk", what type of reference is "She"?',
+            options: ['Cataphoric reference (points forward)', 'Anaphoric reference (points backward to Lucy)', 'Substitution', 'Sequence linker'],
+            ans: 1,
+            hint: '"Lucy" was already mentioned in the first sentence.',
+            feedback: '"She" points backward to "Lucy", which is an Anaphoric reference.'
+          },
+          {
+            q: '2. In "Emma bought a red bicycle, and now her brother wants one too", what does "one" refer to?',
+            options: ['Emma', 'her brother', 'a bicycle (Substitution)', 'red'],
+            ans: 2,
+            hint: 'Check the table on Notebook p. 10: Expression "one" → Refers to "a bicycle" (Type: Substitution).',
+            feedback: '"One" is a substitution word replacing the singular countable noun "a bicycle".'
+          },
+          {
+            q: '3. Identify the CATAPHORIC reference:',
+            options: ['Daniel packed his bag and left.', 'Before he left the house, Daniel checked his keys.', 'The museum is huge. It opens at 9:00.', 'We saw three pandas. They were eating bamboo.'],
+            ans: 1,
+            hint: 'Look for the sentence where the pronoun ("he") comes BEFORE the person’s name ("Daniel").',
+            feedback: 'In "Before he left..., Daniel checked...", "he" points forward to "Daniel" (Cataphoric reference).'
+          }
+        ]
+      },
+      {
+        id: 'I',
+        code: 'Module I',
+        title: 'Four Future Forms',
+        notebookRef: 'Notebook p. 11 (28/10/26)',
+        explanation: 'Matías’s notebook documents four distinct future structures in English, each chosen according to whether the speaker is expressing an opinion prediction, a fixed schedule, a short-term plan/arrangement, or a long-term plan/intention.',
+        rules: [
+          '1. Will (Future Simple): Predictions based on opinion, certain future actions, likely situations ("I think my parents will give me a present in December"). Structure: S + will + base verb.',
+          '2. Present Simple: Scheduled activities and timetables ("The train leaves at 8:00 a.m."). Structure: S + verb (+ s/es).',
+          '3. Present Continuous: Future plans in the short term / fixed arrangements ("She is meeting her friend later in the park"). Structure: S + am/is/are + V-ing.',
+          '4. Be going to: Future plans in the long term / intentions ("They are going to buy a house someday"). Structure: S + am/is/are + going to + base verb.'
+        ],
+        structures: [
+          'Will: S + will / won’t + base verb.',
+          'Present Simple: S + base verb (+ s/es) + time/schedule.',
+          'Present Continuous: S + am/is/are + V-ing + short-term time expression.',
+          'Going to: S + am/is/are + going to + base verb.'
+        ],
+        examples: {
+          positive: 'Short-term plan: "She is meeting her friend later in the park." | Long-term plan: "They are going to buy a house someday."',
+          negative: 'Using "will" for a fixed timetable ("The flight will leave at 6:00" instead of "leaves at 6:00").'
+        },
+        commonMistake: 'Mixing up Present Continuous (short-term arrangements with time/place) and Present Simple (official schedules/timetables).',
+        vocabBank: ['I think... will (opinion prediction)', 'leaves / starts / arrives (scheduled activity)', 'is meeting / are playing (short-term plan)', 'is/are going to + verb (long-term plan)'],
+        guidedPrompt: 'Guided Practice: Choose the exact notebook structure: (1) "I think my parents __________ (give) me a bike in December." (2) "They __________ (buy) a house someday."',
+        guidedHint: '(1) Prediction based on opinion ("I think..."); (2) Long-term future plan ("someday").',
+        guidedAnswer: '1. will give | 2. are going to buy',
+        quiz: [
+          {
+            q: '1. According to Notebook p. 11, which tense describes "future plans in the short term"?',
+            options: ['Will + base verb', 'Present Continuous (S + be + V-ing)', 'Simple Past', 'Used to'],
+            ans: 1,
+            hint: 'Notebook example: "She is meeting her friend later in the park."',
+            feedback: 'Present Continuous ("is meeting") is used for short-term future plans and arrangements.'
+          },
+          {
+            q: '2. Complete with the correct schedule form: "Our English exam ______ at 8:15 a.m. tomorrow morning."',
+            options: ['is going to starting', 'starts', 'will starting', 'starting'],
+            ans: 1,
+            hint: 'Official timetables and scheduled activities use Present Simple.',
+            feedback: 'Present Simple ("starts") expresses scheduled activities and timetables.'
+          },
+          {
+            q: '3. Complete the notebook example: "They ______ a house someday."',
+            options: ['are going to buy', 'buy', 'are buying yesterday', 'will bought'],
+            ans: 0,
+            hint: 'Long-term future plan ("someday") uses S + be + going to + base verb.',
+            feedback: '"Are going to buy" expresses a long-term plan or intention.'
+          },
+          {
+            q: '4. "I think our school team ______ the championship this year."',
+            options: ['is winning yesterday', 'will win', 'wins at 3:00', 'used to win'],
+            ans: 1,
+            hint: '"I think..." signals a prediction based on personal opinion.',
+            feedback: '"Will win" is used for predictions based on personal opinion.'
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       3. PHASE TWO: FORMAL B1 EXAMINATION DATA (100 MARKS TOTAL)
+       ========================================================================== */
+    const EXAM_DATA = {
+      /* SECTION 1: READING COMPREHENSION (20 MARKS) */
+      reading: {
+        // Task 1: Multiple Choice (5 questions x 1 mark = 5 marks)
+        task1Text: `Last summer, fourteen-year-old Mateo spent three weeks at a youth conservation camp in the Sierra Nevada mountains. Before travelling, Mateo was quite shy and rarely spoke in large groups. However, he had always been curious about wildlife and wanted to protect endangered birds. On the first day, the camp leader divided the teenagers into small research teams. Mateo’s group was responsible for recording the habits of mountain hummingbirds early each morning. At first, waking up at 5:30 a.m. in the freezing mountain air was exhausting, and Mateo wondered whether he had made the right decision. Nevertheless, by the second week, he had become much more confident. He was good at noticing tiny details in the forest, so his teammates relied on his notes. On the final afternoon, Mateo presented his team’s discoveries to over fifty visitors without feeling nervous at all. When he returned home, his parents immediately noticed that he was far more outgoing and independent than before.`,
+        task1Questions: [
+          {
+            id: 'r1_1',
+            q: '1. What was Mateo’s personality like before he went to the conservation camp?',
+            options: ['A. He was very talkative in big groups.', 'B. He was quiet and did not often speak in large groups.', 'C. He was argumentative with his teammates.'],
+            ans: 'B'
+          },
+          {
+            id: 'r1_2',
+            q: '2. Why did Mateo decide to join the mountain camp?',
+            options: ['A. He wanted to help protect endangered birds.', 'B. His parents forced him to wake up early.', 'C. He already knew fifty visitors at the camp.'],
+            ans: 'A'
+          },
+          {
+            id: 'r1_3',
+            q: '3. How did Mateo feel during the first few mornings at the camp?',
+            options: ['A. Delighted because the weather was warm.', 'B. Very tired because of the early start and cold weather.', 'C. Angry because his team ignored his notes.'],
+            ans: 'B'
+          },
+          {
+            id: 'r1_4',
+            q: '4. Why did the other teenagers in Mateo’s team depend on him?',
+            options: ['A. He was skilled at observing small details in nature.', 'B. He knew how to repair the camp buses.', 'C. He brought extra food from home.'],
+            ans: 'A'
+          },
+          {
+            id: 'r1_5',
+            q: '5. What is the main message of the text?',
+            options: ['A. Mountain weather is too dangerous for teenagers.', 'B. Working on a meaningful project can help a shy teenager become confident.', 'C. Studying birds is easier than giving presentations.'],
+            ans: 'B'
+          }
+        ],
+        // Task 2: Matching (5 items x 1 mark = 5 marks)
+        task2Options: [
+          { code: 'A', title: 'The Clockmaker’s Workshop', desc: 'A peaceful wooden studio filled with antique ticking clocks, tiny brass tools, and the warm smell of cedar wood.' },
+          { code: 'B', title: 'Daniela (Peer Mentor)', desc: 'An organized, patient seventh-grader who creates study schedules and always helps new students understand difficult homework.' },
+          { code: 'C', title: 'The Sunday Ciclovía', desc: 'A lively morning event where thousands of families cycle along car-free avenues, enjoying fresh fruit and cheerful street music.' },
+          { code: 'D', title: 'Grandfather’s Leather Journal', desc: 'A worn brown notebook filled with handwritten travel stories, pencil sketches, and memories from 1975.' },
+          { code: 'E', title: 'Carlos (Debate Captain)', desc: 'An ambitious, talkative speaker who enjoys challenging ideas and never gives up during a competition.' }
+        ],
+        task2Items: [
+          { id: 'r2_1', prompt: '1. Someone who is helpful, well-planned, and supportive toward classmates.', ans: 'B' },
+          { id: 'r2_2', prompt: '2. A personal object that preserves family history and past adventures.', ans: 'D' },
+          { id: 'r2_3', prompt: '3. A quiet, traditional place rich in sensory details of sound and smell.', ans: 'A' },
+          { id: 'r2_4', prompt: '4. A competitive, outgoing student who loves expressing opinions.', ans: 'E' },
+          { id: 'r2_5', prompt: '5. An energetic outdoor city experience full of movement and sounds.', ans: 'C' }
+        ],
+        // Task 3: True / False / Not Given (5 statements x 1 mark = 5 marks)
+        task3Text: `The Andean spectacled bear is the only native bear species living in South America. These shy, intelligent animals live mainly in cloud forests and high mountain grasslands across Colombia, Ecuador, and Peru. They have thick black fur and distinctive cream-coloured rings around their eyes, which look like glasses. Although spectacled bears belong to the bear family, over ninety percent of their diet consists of plants, such as wild fruits, palm hearts, and bromeliads. Unlike bears in colder northern countries, Andean spectacled bears do not hibernate during the year because food is available in the cloud forest in every season. Today, conservation groups are working with local farmers to protect forest corridors so the bears can travel safely between mountain areas.`,
+        task3Statements: [
+          { id: 'r3_1', stmt: '1. Andean spectacled bears are found in several South American countries, including Colombia.', ans: 'TRUE' },
+          { id: 'r3_2', stmt: '2. Meat makes up more than half of the spectacled bear’s normal diet.', ans: 'FALSE' },
+          { id: 'r3_3', stmt: '3. Spectacled bears sleep through the entire winter because there is no fruit in the forest.', ans: 'FALSE' },
+          { id: 'r3_4', stmt: '4. The longest Andean spectacled bear ever recorded weighed 210 kilograms.', ans: 'NOT GIVEN' },
+          { id: 'r3_5', stmt: '5. Conservation projects are cooperating with farmers to keep forest paths safe for the bears.', ans: 'TRUE' }
+        ],
+        // Task 4: IELTS-inspired Short Answer Questions (NO MORE THAN THREE WORDS) (5 x 1 mark = 5 marks)
+        task4Questions: [
+          { id: 'r4_1', q: '1. What is the only native bear species in South America?', ans: ['andean spectacled bear', 'the spectacled bear', 'spectacled bear'] },
+          { id: 'r4_2', q: '2. What do the cream-coloured rings around the bear’s eyes look like?', ans: ['glasses'] },
+          { id: 'r4_3', q: '3. What percentage of the bear’s diet comes from plants?', ans: ['over ninety percent', 'over 90%', 'ninety percent', '90%'] },
+          { id: 'r4_4', q: '4. What is one specific plant that spectacled bears eat?', ans: ['wild fruits', 'palm hearts', 'bromeliads'] },
+          { id: 'r4_5', q: '5. Who are conservation groups working with to protect forest corridors?', ans: ['local farmers', 'farmers'] }
+        ]
+      },
+
+      /* SECTION 2: USE OF ENGLISH (25 MARKS) */
+      useOfEnglish: {
+        // Task 1: Multiple-Choice Cloze (8 gaps x 1 mark = 8 marks)
+        task1Gaps: [
+          { id: 'u1_1', before: 'Last Saturday, our class visited the Botanical Garden. When we ', after: ' at the entrance, our guide was waiting for us.', options: ['A. arrive', 'B. arrived', 'C. were arriving', 'D. arriving'], ans: 'B' },
+          { id: 'u1_2', before: 'First, she explained the advantages ', after: ' protecting native Andean plants.', options: ['A. to', 'B. at', 'C. of', 'D. for'], ans: 'C' },
+          { id: 'u1_3', before: 'While we ', after: ' through the orchid greenhouse, a tiny hummingbird flew right past my shoulder!', options: ['A. walked', 'B. walk', 'C. were walking', 'D. are walking'], ans: 'C' },
+          { id: 'u1_4', before: 'The garden has hundreds of colourful flowers, ', after: ' red bromeliads and yellow orchids.', options: ['A. however', 'B. such as', 'C. moreover', 'D. instead of'], ans: 'B' },
+          { id: 'u1_5', before: 'Some students were tired after ', after: ' for two hours, so we sat near the lake.', options: ['A. walk', 'B. to walk', 'C. walked', 'D. walking'], ans: 'D' },
+          { id: 'u1_6', before: 'My friend Lucas is very good ', after: ' taking wildlife photographs.', options: ['A. at', 'B. of', 'C. to', 'D. in'], ans: 'A' },
+          { id: 'u1_7', before: 'The bus back to school ', after: ' at exactly 3:30 p.m., so we packed our bags on time.', options: ['A. is going to leave', 'B. leaves', 'C. lefts', 'D. leaving'], ans: 'B' },
+          { id: 'u1_8', before: 'Next Friday, our team ', after: ' our photo poster to the whole seventh grade.', options: ['A. is presenting', 'B. presented', 'C. used to present', 'D. present'], ans: 'A' }
+        ],
+        // Task 2: Open Cloze (ONE word per gap, 6 gaps x 1 mark = 6 marks)
+        task2Gaps: [
+          { id: 'u2_1', before: 'When I was younger, I ', after: ' to visit my grandparents’ farm every holiday.', ans: ['used'] },
+          { id: 'u2_2', before: 'In the mornings, my grandfather and I ', after: ' feed the chickens and collect fresh eggs.', ans: ['would'] },
+          { id: 'u2_3', before: 'My grandmother is a very caring person; ', after: ' addition, she is an amazing storyteller.', ans: ['in'] },
+          { id: 'u2_4', before: 'Laura bought a blue bicycle, and now her younger sister wants ', after: ' too.', ans: ['one'] },
+          { id: 'u2_5', before: 'You can open the heavy wooden gate ', after: ' pushing the iron handle firmly.', ans: ['by'] },
+          { id: 'u2_6', before: 'I think our class ', after: ' enjoy the science museum next month.', ans: ['will'] }
+        ],
+        // Task 3: Word Formation (4 questions x 1 mark = 4 marks)
+        task3Items: [
+          { id: 'u3_1', prompt: '1. Sofia is very __________ and always shares her notes with classmates. (HELP)', ans: ['helpful'] },
+          { id: 'u3_2', prompt: '2. After hiking up Monserrate without stopping, we felt completely __________. (EXHAUST)', ans: ['exhausted'] },
+          { id: 'u3_3', prompt: '3. The old colonial town is famous for its __________ streets and stone balconies. (PICTURE)', ans: ['picturesque'] },
+          { id: 'u3_4', prompt: '4. __________, the rain stopped just before our outdoor match began. (LUCKY)', ans: ['luckily'] }
+        ],
+        // Task 4: Sentence Transformation (4 questions x 1 mark = 4 marks)
+        task4Items: [
+          { id: 'u4_1', orig: '1. I don’t intend to miss the English competition.', prompt: 'I have no ______________________________ the English competition.', ans: ['intention of missing'] },
+          { id: 'u4_2', orig: '2. Marcos has a talent for solving logic puzzles.', prompt: 'Marcos is ______________________________ logic puzzles.', ans: ['good at solving'] },
+          { id: 'u4_3', orig: '3. When Clara arrived at the airport, she texted her mom.', prompt: 'When ________ arrived at the airport, Clara texted her mom. (Use cataphoric pronoun)', ans: ['she'] },
+          { id: 'u4_4', orig: '4. We didn’t take a taxi; we walked home instead.', prompt: 'We walked home ______________________________ a taxi.', ans: ['instead of taking'] }
+        ],
+        // Task 5: Error Correction (3 sentences x 1 mark = 3 marks)
+        task5Items: [
+          { id: 'u5_1', wrong: '1. She doesn’t believes that introverts can be great leaders.', prompt: 'Write the corrected verb form:', ans: ["doesn't believe", 'does not believe', 'believe'] },
+          { id: 'u5_2', wrong: '2. Before to go to bed, I always prepare my school backpack.', prompt: 'Write the corrected phrase (Before + ...):', ans: ['before going'] },
+          { id: 'u5_3', wrong: '3. While I was studying, my brother played loud music at the same time.', prompt: 'Write the corrected simultaneous verb (was/were + ...):', ans: ['was playing'] }
+        ]
+      },
+
+      /* SECTION 4: LISTENING COMPREHENSION (20 MARKS) */
+      listening: {
+        // Task 1: Multiple Choice (5 questions x 2 marks = 10 marks)
+        task1AudioDesc: 'Audio Track 1: Interview with Daniel Torres, a 13-year-old student from Bogotá who volunteers at a weekend community library.',
+        task1Script: `Interviewer: Welcome to Youth Voices, Daniel. Tell us how you got involved in the weekend community library.\nDaniel: Thanks! Well, last year I used to spend almost every Saturday playing video games at home. My mom suggested volunteering instead of staying indoors all weekend. At first I was quite shy, so I wasn't sure I would enjoy it.\nInterviewer: What do you actually do at the library?\nDaniel: First, I organize the children's picture books on the shelves. Then, at eleven o'clock, I read adventure stories aloud to younger kids. I'm really good at doing funny voices for the characters, which makes them laugh!\nInterviewer: Has the experience changed you?\nDaniel: Definitely. I'm much more outgoing now, and I've made two close friends there. Next month, we are organizing a book-exchange fair in the local park, and I'm going to design the posters for it.`,
+        task1Questions: [
+          { id: 'l1_1', q: '1. How did Daniel use to spend most Saturdays last year?', options: ['A. Volunteering at a park', 'B. Playing video games at home', 'C. Designing posters for school'], ans: 'B' },
+          { id: 'l1_2', q: '2. How did Daniel feel before starting his volunteer work?', options: ['A. He was nervous because he was shy.', 'B. He was angry with his mother.', 'C. He was confident he knew everyone.'], ans: 'A' },
+          { id: 'l1_3', q: '3. What does Daniel do at 11:00 a.m. at the library?', options: ['A. He repairs broken computers.', 'B. He reads adventure stories to younger children.', 'C. He teaches English grammar.'], ans: 'B' },
+          { id: 'l1_4', q: '4. Why do the younger children enjoy Daniel’s reading sessions?', options: ['A. He gives them free snacks.', 'B. He uses funny voices for the story characters.', 'C. He lets them play outside.'], ans: 'B' },
+          { id: 'l1_5', q: '5. What are Daniel and his friends doing next month?', options: ['A. Travelling to another city', 'B. Closing the community library', 'C. Organizing a book-exchange fair in the park'], ans: 'C' }
+        ],
+        // Task 2: Note Completion (NO MORE THAN THREE WORDS AND/OR A NUMBER) (5 gaps x 1 mark = 5 marks)
+        task2AudioDesc: 'Audio Track 2: Short informational talk about the Cocora Valley and Colombia’s national tree, the Quindío wax palm.',
+        task2Script: `Good morning, everyone. Today our nature talk focuses on the Cocora Valley, located in the central Andes of Colombia. This famous valley is best known for the Quindío wax palm, which is Colombia's national tree. Remarkably, these giant palms can grow up to 60 metres tall, making them the tallest palm trees in the world. Because the valley sits high in the mountains, the weather changes quickly—sunny mornings often turn into cool, misty afternoons. Visitors usually explore the valley by hiking along marked forest trails or riding horses with local guides. In addition to its impressive trees, the valley provides an important habitat for colourful birds, such as the yellow-eared parrot, which depends on the wax palm for food and shelter.`,
+        task2Notes: [
+          { id: 'l2_1', label: '1. Location of the Cocora Valley: central __________ of Colombia.', ans: ['andes'] },
+          { id: 'l2_2', label: '2. Maximum height of the Quindío wax palm: __________ metres.', ans: ['60', 'sixty'] },
+          { id: 'l2_3', label: '3. Afternoon weather in the valley: cool and __________.', ans: ['misty'] },
+          { id: 'l2_4', label: '4. Two ways visitors explore: hiking on trails or __________.', ans: ['riding horses'] },
+          { id: 'l2_5', label: '5. Endangered bird that relies on the wax palm: the __________.', ans: ['yellow-eared parrot', 'yellow eared parrot'] }
+        ],
+        // Task 3: Matching Speakers (5 speakers x 1 mark = 5 marks)
+        task3AudioDesc: 'Audio Track 3: Five teenagers (Speakers 1–5) talking about their plans for the upcoming school holidays.',
+        task3Script: `Speaker 1 (Elena): My flight to Cartagena leaves at 6:45 a.m. next Monday! I've already packed my summer clothes because my cousin is meeting me at the airport.\nSpeaker 2 (Tomás): I'm not travelling anywhere this holiday. Instead of going away, I'm going to learn how to play the acoustic guitar by watching online lessons every afternoon.\nSpeaker 3 (Valeria): Next Saturday morning, I'm taking part in a school science fair. We're presenting our solar-powered model car to the judges at ten o'clock.\nSpeaker 4 (Samuel): I think the weather will be rainy all week, so I've borrowed four mystery novels from the library to read at home.\nSpeaker 5 (Isabella): My family and I are going to visit Tayrona National Park someday, though this holiday we are simply camping near Lake Tota for three days.`,
+        task3Options: [
+          { code: 'A', text: 'Learning a musical instrument at home' },
+          { code: 'B', text: 'Presenting a project at a school competition' },
+          { code: 'C', text: 'Flying to a coastal city to visit a relative' },
+          { code: 'D', text: 'Reading books indoors because of expected bad weather' },
+          { code: 'E', text: 'Going on a short camping trip near a lake' }
+        ],
+        task3Speakers: [
+          { id: 'l3_1', label: 'Speaker 1 (Elena)', ans: 'C' },
+          { id: 'l3_2', label: 'Speaker 2 (Tomás)', ans: 'A' },
+          { id: 'l3_3', label: 'Speaker 3 (Valeria)', ans: 'B' },
+          { id: 'l3_4', label: 'Speaker 4 (Samuel)', ans: 'D' },
+          { id: 'l3_5', label: 'Speaker 5 (Isabella)', ans: 'E' }
+        ]
+      }
+    };
+
+    /* ==========================================================================
+       4. APPLICATION STATE & LOCAL PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = 'matias_b1_mastery_v1';
+
+    let state = {
+      activeView: 'curriculum',
+      activeModuleId: 'A',
+      teacherUnlocked: false,
+      revisionCompleted: {}, // { 'A_0': true, ... }
+      examSubmitted: false,
+      examAnswers: {},
+      // Teacher/Self Rubric Scores for Productive Tasks (Writing 20m + Speaking 15m)
+      writing1Rubric: { content: 3, comm: 3, org: 2, lang: 2 }, // max 10 (3,3,2,2)
+      writing2Rubric: { content: 3, comm: 3, org: 2, lang: 2 }, // max 10 (3,3,2,2)
+      speakingRubric: { fluency: 3, vocab: 3, grammar: 3, pron: 3, coherence: 3 } // max 15 (3 each)
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateHeaderTelemetry();
+    }
+
+    function updateHeaderTelemetry() {
+      const totalRevQuestions = REVISION_MODULES.reduce((acc, m) => acc + m.quiz.length, 0);
+      const doneRev = Object.keys(state.revisionCompleted).length;
+      const pct = Math.round((doneRev / totalRevQuestions) * 100);
+      document.getElementById('globalRevPct').textContent = `${pct}% (${doneRev}/${totalRevQuestions})`;
+      document.getElementById('globalExamStatus').textContent = state.examSubmitted ? 'Submitted & Graded' : 'In Progress';
+    }
+
+    /* ==========================================================================
+       5. NAVIGATION & VIEW RENDERING
+       ========================================================================== */
+    function switchMainView(viewName) {
+      if (viewName === 'teacher' && !state.teacherUnlocked) {
+        openTeacherGate();
+        return;
+      }
+      state.activeView = viewName;
+      ['curriculum', 'revision', 'exam', 'report', 'teacher'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+        const tab = document.getElementById(`nav-${v}`);
+        if (tab) {
+          if (v === viewName) {
+            tab.className = 'nav-tab active text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-900 bg-slate-900 text-white transition cursor-pointer';
+          } else if (v !== 'teacher') {
+            tab.className = 'nav-tab text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer';
+          }
+        }
+      });
+
+      if (viewName === 'curriculum') renderCurriculumMap();
+      if (viewName === 'revision') renderRevisionLab();
+      if (viewName === 'exam') renderFormalExam();
+      if (viewName === 'report') renderStudentReport();
+      if (viewName === 'teacher') renderTeacherPortal();
+      saveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------- VIEW 1: CURRICULUM MAP ---------- */
+    function renderCurriculumMap() {
+      const grid = document.getElementById('curriculumCardsGrid');
+      grid.innerHTML = CURRICULUM_UNITS.map((u, idx) => {
+        const modLetter = String.fromCharCode(65 + idx);
+        return `
+          <div class="academic-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-extrabold bg-slate-900 text-amber-400 px-2.5 py-0.5 rounded-lg">${u.unit}</span>
+                <span class="text-[11px] font-semibold text-slate-500">${u.date}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900 mb-2">${u.title}</h3>
+              <ul class="list-disc pl-4 space-y-1.5 text-xs text-slate-700">
+                ${u.topics.map(t => `<li>${t}</li>`).join('')}
+              </ul>
+            </div>
+            <button onclick="openRevisionModule('${modLetter}')" class="mt-4 w-full bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-extrabold py-2 rounded-xl transition cursor-pointer">
+              Practise in Module ${modLetter} →
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openRevisionModule(modId) {
+      state.activeModuleId = modId;
+      switchMainView('revision');
+    }
+
+    /* ---------- VIEW 2: REVISION LAB ---------- */
+    function renderRevisionLab() {
+      const tabs = document.getElementById('revisionModuleTabs');
+      tabs.innerHTML = REVISION_MODULES.map(m => {
+        const active = m.id === state.activeModuleId;
+        const modDone = m.quiz.filter((_, qi) => state.revisionCompleted[`${m.id}_${qi}`]).length;
+        return `
+          <button onclick="selectRevisionModule('${m.id}')"
+            class="module-pill ${active ? 'active' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'} border text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer flex items-center gap-1.5">
+            <span>${m.code}: ${m.title.split(':')[0]}</span>
+            <span class="text-[10px] px-1.5 py-0.2 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}">${modDone}/${m.quiz.length}</span>
+          </button>
+        `;
+      }).join('');
+
+      const mod = REVISION_MODULES.find(m => m.id === state.activeModuleId) || REVISION_MODULES[0];
+      const ws = document.getElementById('revisionModuleWorkspace');
+
+      ws.innerHTML = `
+        <div class="academic-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <span class="text-xs font-extrabold uppercase text-blue-700">${mod.code} · Source: ${mod.notebookRef}</span>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">${mod.title}</h3>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">${mod.explanation}</p>
+          </div>
+
+          <!-- Rules & Sentence Structures -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 space-y-2">
+              <h4 class="font-extrabold text-blue-900 uppercase text-xs">📘 Grammar Rules & Notebook Notes</h4>
+              <ul class="list-disc pl-4 space-y-1.5 text-slate-800">
+                ${mod.rules.map(r => `<li>${r}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 space-y-2">
+              <h4 class="font-extrabold text-indigo-900 uppercase text-xs">🧩 Sentence Structures</h4>
+              <ul class="list-disc pl-4 space-y-1.5 text-slate-800">
+                ${mod.structures.map(s => `<li>${s}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Positive & Negative Examples + Common Mistake -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4">
+              <span class="font-extrabold text-emerald-800 uppercase">✅ Positive & Notebook Examples</span>
+              <p class="text-slate-800 mt-1.5 leading-relaxed">${mod.examples.positive}</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <span class="font-extrabold text-slate-800 uppercase">⛔ Negative / Contrast Example</span>
+              <p class="text-slate-700 mt-1.5 leading-relaxed">${mod.examples.negative}</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+              <span class="font-extrabold text-amber-900 uppercase">⚠️ Common Mistake to Avoid</span>
+              <p class="text-amber-950 mt-1.5 leading-relaxed">${mod.commonMistake}</p>
+            </div>
+          </div>
+
+          <!-- Vocabulary Support Bank -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <h4 class="text-xs font-extrabold uppercase text-slate-700 mb-2">🗂️ Notebook Vocabulary & Key Expressions</h4>
+            <div class="flex flex-wrap gap-1.5">
+              ${mod.vocabBank.map(v => `<span class="bg-white border border-slate-300 text-slate-800 text-xs font-semibold px-2.5 py-1 rounded-lg">${v}</span>`).join('')}
+            </div>
+          </div>
+
+          <!-- Guided Practice Box -->
+          <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 text-xs sm:text-sm space-y-2">
+            <h4 class="font-extrabold text-purple-900 uppercase text-xs">🧭 Guided Practice (Step-by-Step)</h4>
+            <p class="text-slate-800 font-medium">${mod.guidedPrompt}</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="document.getElementById('guidedHintBox').classList.toggle('hidden')" class="bg-white hover:bg-purple-100 text-purple-800 border border-purple-300 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                💡 Show Hint
+              </button>
+              <button onclick="document.getElementById('guidedAnsBox').classList.toggle('hidden')" class="bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                👁️ Check Guided Answer
+              </button>
+            </div>
+            <p id="guidedHintBox" class="hidden text-xs text-purple-900 bg-white p-2.5 rounded-lg border border-purple-200"><strong>Hint:</strong> ${mod.guidedHint}</p>
+            <p id="guidedAnsBox" class="hidden text-xs text-emerald-900 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200"><strong>Model Answer:</strong> ${mod.guidedAnswer}</p>
+          </div>
+
+          <!-- Independent Practice & Knowledge Check -->
+          <div class="border-t border-slate-200 pt-5 space-y-4">
+            <h4 class="text-base font-extrabold text-slate-900">✍️ Independent Practice & Knowledge Check (${mod.code})</h4>
+            ${mod.quiz.map((item, qi) => `
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-sm font-bold text-slate-900">${item.q}</p>
+                  <button onclick="document.getElementById('revHint_${mod.id}_${qi}').classList.toggle('hidden')" class="text-[11px] font-bold text-blue-700 hover:underline shrink-0 cursor-pointer">
+                    💡 Hint
+                  </button>
+                </div>
+                <p id="revHint_${mod.id}_${qi}" class="hidden text-xs bg-blue-50 text-blue-900 border border-blue-200 rounded-lg px-3 py-1.5">
+                  <strong>Hint:</strong> ${item.hint}
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${item.options.map((opt, oi) => `
+                    <button type="button" onclick="checkRevisionAnswer('${mod.id}', ${qi}, ${oi})"
+                      class="text-left text-xs sm:text-sm font-semibold bg-white hover:bg-blue-50 border border-slate-300 rounded-xl px-3.5 py-2.5 transition cursor-pointer">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="revFeedback_${mod.id}_${qi}" class="hidden text-xs rounded-xl p-3"></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectRevisionModule(id) {
+      state.activeModuleId = id;
+      renderRevisionLab();
+    }
+
+    function checkRevisionAnswer(modId, qIndex, chosenIdx) {
+      const mod = REVISION_MODULES.find(m => m.id === modId);
+      const item = mod.quiz[qIndex];
+      const fb = document.getElementById(`revFeedback_${modId}_${qIndex}`);
+      fb.classList.remove('hidden');
+
+      if (chosenIdx === item.ans) {
+        state.revisionCompleted[`${modId}_${qIndex}`] = true;
+        saveState();
+        fb.className = 'text-xs rounded-xl p-3 bg-emerald-50 border border-emerald-300 text-emerald-950 font-semibold';
+        fb.innerHTML = `✅ <strong>Correct!</strong> ${item.feedback}`;
+        renderRevisionLab();
+        const fbAfter = document.getElementById(`revFeedback_${modId}_${qIndex}`);
+        if (fbAfter) {
+          fbAfter.classList.remove('hidden');
+          fbAfter.className = 'text-xs rounded-xl p-3 bg-emerald-50 border border-emerald-300 text-emerald-950 font-semibold';
+          fbAfter.innerHTML = `✅ <strong>Correct!</strong> ${item.feedback}`;
+        }
+      } else {
+        fb.className = 'text-xs rounded-xl p-3 bg-red-50 border border-red-300 text-red-950 font-semibold';
+        fb.innerHTML = `❌ <strong>Not quite.</strong> Review the rule above or click <em>Hint</em>, then try again!`;
+      }
+    }
+
+    /* ---------- VIEW 3: MODE 2 – FORMAL B1 EXAMINATION (100 MARKS) ---------- */
+    function renderFormalExam() {
+      const container = document.getElementById('formalExamContainer');
+      const locked = state.examSubmitted;
+      const disAttr = locked ? 'disabled' : '';
+
+      container.innerHTML = `
+        <!-- ==================== SECTION 1: READING COMPREHENSION (20 MARKS) ==================== -->
+        <div id="examSec1" class="academic-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-blue-700">Section 1 · Cambridge B1 Preliminary & IELTS-Inspired Reading</span>
+              <h3 class="text-xl font-extrabold text-slate-900">READING COMPREHENSION</h3>
+            </div>
+            <span class="bg-blue-900 text-white text-xs font-extrabold px-3 py-1 rounded-lg">Total: 20 Marks</span>
+          </div>
+
+          <!-- Reading Task 1: Multiple Choice (5 marks) -->
+          <div class="space-y-3">
+            <h4 class="font-extrabold text-slate-900 text-sm">Task 1 – Multiple Choice (5 marks · 1 mark each)</h4>
+            <p class="text-xs text-slate-600">Read the text about Mateo’s summer conservation camp and choose the correct answer (A, B, or C).</p>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-800 leading-relaxed">
+              ${EXAM_DATA.reading.task1Text}
+            </div>
+            <div class="space-y-3">
+              ${EXAM_DATA.reading.task1Questions.map(q => `
+                <div class="bg-white border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm">
+                  <p class="font-bold text-slate-900 mb-2">${q.q}</p>
+                  <div class="space-y-1.5">
+                    ${q.options.map(opt => {
+                      const letter = opt.charAt(0);
+                      const checked = state.examAnswers[q.id] === letter ? 'checked' : '';
+                      return `
+                        <label class="flex items-center gap-2 cursor-pointer">
+                          <input type="radio" name="${q.id}" value="${letter}" ${checked} ${disAttr} onchange="setExamAns('${q.id}', '${letter}')" class="accent-blue-700" />
+                          <span>${opt}</span>
+                        </label>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Reading Task 2: Matching (5 marks) -->
+          <div class="border-t border-slate-200 pt-5 space-y-3">
+            <h4 class="font-extrabold text-slate-900 text-sm">Task 2 – Matching Descriptions (5 marks · 1 mark each)</h4>
+            <p class="text-xs text-slate-600">Match each description (1–5) with the correct option (A–E).</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+              ${EXAM_DATA.reading.task2Options.map(o => `
+                <div class="bg-blue-50/60 border border-blue-200 rounded-xl p-3">
+                  <strong class="text-blue-900">${o.code}. ${o.title}:</strong> <span class="text-slate-700">${o.desc}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm">
+              ${EXAM_DATA.reading.task2Items.map(item => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <span class="font-semibold text-slate-800">${item.prompt}</span>
+                  <select ${disAttr} onchange="setExamAns('${item.id}', this.value)" class="border border-slate-300 bg-white rounded-lg px-3 py-1.5 font-bold text-blue-800">
+                    <option value="">Select (A–E)...</option>
+                    ${['A', 'B', 'C', 'D', 'E'].map(c => `<option value="${c}" ${state.examAnswers[item.id] === c ? 'selected' : ''}>Option ${c}</option>`).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Reading Task 3 & 4 Text (True/False/Not Given + IELTS Short Answer) -->
+          <div class="border-t border-slate-200 pt-5 space-y-4">
+            <h4 class="font-extrabold text-slate-900 text-sm">Tasks 3 & 4 – Informational Reading: The Andean Spectacled Bear (10 marks)</h4>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-800 leading-relaxed">
+              ${EXAM_DATA.reading.task3Text}
+            </div>
+
+            <!-- Task 3: True / False / Not Given (5 marks) -->
+            <div class="space-y-2">
+              <p class="text-xs font-extrabold uppercase text-slate-700">Task 3 – True / False / Not Given (5 marks · 1 mark each)</p>
+              ${EXAM_DATA.reading.task3Statements.map(st => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl p-3 text-xs sm:text-sm">
+                  <span class="font-medium text-slate-800">${st.stmt}</span>
+                  <select ${disAttr} onchange="setExamAns('${st.id}', this.value)" class="border border-slate-300 rounded-lg px-3 py-1.5 font-bold text-slate-900 shrink-0">
+                    <option value="">Select...</option>
+                    ${['TRUE', 'FALSE', 'NOT GIVEN'].map(v => `<option value="${v}" ${state.examAnswers[st.id] === v ? 'selected' : ''}>${v}</option>`).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Task 4: IELTS-inspired Short Answer Questions (5 marks) -->
+            <div class="space-y-2 pt-2">
+              <p class="text-xs font-extrabold uppercase text-slate-700">Task 4 – IELTS-Inspired Short Answer Questions (5 marks · Write NO MORE THAN THREE WORDS)</p>
+              ${EXAM_DATA.reading.task4Questions.map(q => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm">
+                  <label class="block font-bold text-slate-800 mb-1">${q.q}</label>
+                  <input type="text" ${disAttr} value="${escapeHtml(state.examAnswers[q.id] || '')}" oninput="setExamAns('${q.id}', this.value)"
+                    placeholder="Max 3 words..." class="w-full sm:w-80 bg-white border border-slate-300 rounded-lg px-3 py-1.5 font-semibold" />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SECTION 2: USE OF ENGLISH (25 MARKS) ==================== -->
+        <div id="examSec2" class="academic-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-indigo-700">Section 2 · Grammar, Vocabulary & Cohesion</span>
+              <h3 class="text-xl font-extrabold text-slate-900">USE OF ENGLISH</h3>
+            </div>
+            <span class="bg-indigo-900 text-white text-xs font-extrabold px-3 py-1 rounded-lg">Total: 25 Marks</span>
+          </div>
+
+          <!-- Task 1: Multiple-Choice Cloze (8 marks) -->
+          <div class="space-y-2.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">Task 1 – Multiple-Choice Cloze (8 marks · 1 mark each)</h4>
+            <p class="text-xs text-slate-600">Choose the correct option (A, B, C, or D) to complete each gap in the text.</p>
+            <div class="space-y-2 text-xs sm:text-sm">
+              ${EXAM_DATA.useOfEnglish.task1Gaps.map((g, idx) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span><strong>${idx + 1}.</strong> ${g.before} <span class="underline font-bold text-indigo-700">______</span> ${g.after}</span>
+                  <select ${disAttr} onchange="setExamAns('${g.id}', this.value)" class="border border-slate-300 bg-white rounded-lg px-2.5 py-1.5 font-bold text-indigo-900 shrink-0">
+                    <option value="">Choose...</option>
+                    ${g.options.map(opt => {
+                      const ltr = opt.charAt(0);
+                      return `<option value="${ltr}" ${state.examAnswers[g.id] === ltr ? 'selected' : ''}>${opt}</option>`;
+                    }).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Task 2: Open Cloze (6 marks) -->
+          <div class="border-t border-slate-200 pt-5 space-y-2.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">Task 2 – Open Cloze (6 marks · Write ONE word for each gap)</h4>
+            <div class="space-y-2 text-xs sm:text-sm">
+              ${EXAM_DATA.useOfEnglish.task2Gaps.map((g, idx) => `
+                <div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-wrap items-center gap-1.5">
+                  <span><strong>${idx + 1}.</strong> ${g.before}</span>
+                  <input type="text" ${disAttr} value="${escapeHtml(state.examAnswers[g.id] || '')}" oninput="setExamAns('${g.id}', this.value)"
+                    placeholder="1 word" class="w-28 bg-indigo-50/60 border border-indigo-300 rounded-lg px-2.5 py-1 text-center font-bold text-indigo-950" />
+                  <span>${g.after}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Task 3: Word Formation (4 marks) -->
+          <div class="border-t border-slate-200 pt-5 space-y-2.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">Task 3 – Word Formation (4 marks · Transform the word in CAPITALS)</h4>
+            ${EXAM_DATA.useOfEnglish.task3Items.map(item => `
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm">
+                <label class="block font-semibold text-slate-800 mb-1">${item.prompt}</label>
+                <input type="text" ${disAttr} value="${escapeHtml(state.examAnswers[item.id] || '')}" oninput="setExamAns('${item.id}', this.value)"
+                  placeholder="Transformed word..." class="w-full sm:w-72 bg-white border border-slate-300 rounded-lg px-3 py-1.5 font-bold" />
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Task 4: Sentence Transformation (4 marks) -->
+          <div class="border-t border-slate-200 pt-5 space-y-2.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">Task 4 – Sentence Transformation (4 marks · Keep the exact same meaning)</h4>
+            ${EXAM_DATA.useOfEnglish.task4Items.map(item => `
+              <div class="bg-white border border-slate-200 rounded-xl p-3.5 text-xs sm:text-sm space-y-1.5">
+                <p class="font-bold text-slate-900">${item.orig}</p>
+                <p class="text-slate-700">${item.prompt}</p>
+                <input type="text" ${disAttr} value="${escapeHtml(state.examAnswers[item.id] || '')}" oninput="setExamAns('${item.id}', this.value)"
+                  placeholder="Complete missing words..." class="w-full sm:w-96 bg-indigo-50/50 border border-indigo-300 rounded-lg px-3 py-1.5 font-bold" />
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Task 5: Error Correction (3 marks) -->
+          <div class="border-t border-slate-200 pt-5 space-y-2.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">Task 5 – Error Correction (3 marks · Correct the underlined/grammatical error)</h4>
+            ${EXAM_DATA.useOfEnglish.task5Items.map(item => `
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm space-y-1">
+                <p class="font-bold text-red-800">${item.wrong}</p>
+                <label class="block text-xs text-slate-600">${item.prompt}</label>
+                <input type="text" ${disAttr} value="${escapeHtml(state.examAnswers[item.id] || '')}" oninput="setExamAns('${item.id}', this.value)"
+                  placeholder="Correction..." class="w-full sm:w-72 bg-white border border-slate-300 rounded-lg px-3 py-1.5 font-bold text-emerald-900" />
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- ==================== SECTION 3: WRITING (20 MARKS) ==================== -->
+        <div id="examSec3" class="academic-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-purple-700">Section 3 · Productive Written Competence</span>
+              <h3 class="text-xl font-extrabold text-slate-900">WRITING (Descriptive Paragraph & Narrative Story)</h3>
+            </div>
+            <span class="bg-purple-900 text-white text-xs font-extrabold px-3 py-1 rounded-lg">Total: 20 Marks</span>
+          </div>
+
+          <!-- Writing Task 1: Descriptive Paragraph (10 marks) -->
+          <div class="bg-purple-50/50 border border-purple-200 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-extrabold text-purple-950 text-sm">Task 1 – Descriptive Paragraph (100–120 words · 10 Marks)</h4>
+              <span id="w1WordCount" class="text-xs font-extrabold bg-white border border-purple-200 text-purple-800 px-2.5 py-1 rounded-lg">0 words</span>
+            </div>
+            <p class="text-xs text-slate-700">
+              Choose <strong>ONE</strong> topic: (A) <em>A person who inspires you</em> · (B) <em>A special place</em> · (C) <em>An interesting animal or natural environment</em>.<br>
+              <strong>Requirements:</strong> Clear Topic Sentence · Supporting Details · Descriptive Adjectives · At least 3 suitable linking expressions · Concluding Sentence.
+            </p>
+            <textarea id="examWriting1" rows="5" ${disAttr} oninput="setExamAns('w1', this.value); updateExamWordCounts();"
+              placeholder="Write your 100–120 word descriptive paragraph here..."
+              class="w-full bg-white border border-purple-300 rounded-xl p-3.5 text-sm leading-relaxed">${escapeHtml(state.examAnswers.w1 || '')}</textarea>
+          </div>
+
+          <!-- Writing Task 2: Story Writing (10 marks) -->
+          <div class="bg-blue-50/50 border border-blue-200 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-extrabold text-blue-950 text-sm">Task 2 – Story Writing (100–120 words · 10 Marks)</h4>
+              <span id="w2WordCount" class="text-xs font-extrabold bg-white border border-blue-200 text-blue-800 px-2.5 py-1 rounded-lg">0 words</span>
+            </div>
+            <p class="text-xs text-slate-700">
+              Write a coherent story starting with: <strong>"When I opened my backpack on the train, I realized it wasn't mine."</strong><br>
+              <strong>Requirements:</strong> Engaging Title · 3 Paragraphs (Exposition: setting & characters, Action: problem & sequence connectors, Resolution: solution & ending) · Past Simple & Past Continuous.
+            </p>
+            <textarea id="examWriting2" rows="6" ${disAttr} oninput="setExamAns('w2', this.value); updateExamWordCounts();"
+              placeholder="Title: ...&#10;&#10;When I opened my backpack on the train, I realized it wasn't mine..."
+              class="w-full bg-white border border-blue-300 rounded-xl p-3.5 text-sm leading-relaxed">${escapeHtml(state.examAnswers.w2 || '')}</textarea>
+          </div>
+        </div>
+
+        <!-- ==================== SECTION 4: LISTENING COMPREHENSION (20 MARKS) ==================== -->
+        <div id="examSec4" class="academic-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-emerald-700">Section 4 · Interactive Speech Synthesis Audio & Listening</span>
+              <h3 class="text-xl font-extrabold text-slate-900">LISTENING COMPREHENSION</h3>
+            </div>
+            <span class="bg-emerald-900 text-white text-xs font-extrabold px-3 py-1 rounded-lg">Total: 20 Marks</span>
+          </div>
+          <p class="text-xs text-slate-600">
+            Click <strong>Play Audio</strong> on each listening track below (uses built-in natural English speech synthesis; you may listen twice). Audio transcripts remain locked until exam submission.
+          </p>
+
+          <!-- Listening Task 1: Multiple Choice (5 x 2 marks = 10 marks) -->
+          <div class="bg-emerald-50/40 border border-emerald-200 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-extrabold text-emerald-950 text-sm">Task 1 – Interview with Daniel Torres (10 marks · 2 marks each)</h4>
+              <div class="flex gap-2">
+                <button type="button" onclick="playListeningTrack('task1')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg cursor-pointer">🔊 Play Track 1</button>
+                <button type="button" onclick="stopListeningAudio()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">⏹ Stop</button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 italic">${EXAM_DATA.listening.task1AudioDesc}</p>
+            <div class="space-y-2.5">
+              ${EXAM_DATA.listening.task1Questions.map(q => `
+                <div class="bg-white border border-slate-200 rounded-xl p-3 text-xs sm:text-sm">
+                  <p class="font-bold text-slate-900 mb-1.5">${q.q}</p>
+                  ${q.options.map(opt => {
+                    const ltr = opt.charAt(0);
+                    return `
+                      <label class="flex items-center gap-2 py-0.5 cursor-pointer">
+                        <input type="radio" name="${q.id}" value="${ltr}" ${state.examAnswers[q.id] === ltr ? 'checked' : ''} ${disAttr} onchange="setExamAns('${q.id}', '${ltr}')" class="accent-emerald-700" />
+                        <span>${opt}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Listening Task 2: Note Completion (5 marks) -->
+          <div class="bg-emerald-50/40 border border-emerald-200 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-extrabold text-emerald-950 text-sm">Task 2 – Note Completion: The Cocora Valley (5 marks · Max 3 words/number)</h4>
+              <div class="flex gap-2">
+                <button type="button" onclick="playListeningTrack('task2')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg cursor-pointer">🔊 Play Track 2</button>
+                <button type="button" onclick="stopListeningAudio()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">⏹ Stop</button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 italic">${EXAM_DATA.listening.task2AudioDesc}</p>
+            <div class="space-y-2 text-xs sm:text-sm">
+              ${EXAM_DATA.listening.task2Notes.map(n => `
+                <div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span class="font-medium text-slate-800">${n.label}</span>
+                  <input type="text" ${disAttr} value="${escapeHtml(state.examAnswers[n.id] || '')}" oninput="setExamAns('${n.id}', this.value)"
+                    placeholder="Max 3 words..." class="w-full sm:w-56 bg-emerald-50/60 border border-emerald-300 rounded-lg px-3 py-1.5 font-bold" />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Listening Task 3: Matching Speakers (5 marks) -->
+          <div class="bg-emerald-50/40 border border-emerald-200 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-extrabold text-emerald-950 text-sm">Task 3 – Matching Speakers: Holiday Plans (5 marks · 1 mark each)</h4>
+              <div class="flex gap-2">
+                <button type="button" onclick="playListeningTrack('task3')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg cursor-pointer">🔊 Play Track 3</button>
+                <button type="button" onclick="stopListeningAudio()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">⏹ Stop</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-white p-3 rounded-xl border border-emerald-100">
+              ${EXAM_DATA.listening.task3Options.map(o => `<p><strong>${o.code}.</strong> ${o.text}</p>`).join('')}
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm">
+              ${EXAM_DATA.listening.task3Speakers.map(sp => `
+                <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl p-3">
+                  <span class="font-bold text-slate-800">${sp.label}</span>
+                  <select ${disAttr} onchange="setExamAns('${sp.id}', this.value)" class="border border-slate-300 rounded-lg px-3 py-1.5 font-bold text-emerald-900">
+                    <option value="">Select (A–E)...</option>
+                    ${['A', 'B', 'C', 'D', 'E'].map(c => `<option value="${c}" ${state.examAnswers[sp.id] === c ? 'selected' : ''}>Option ${c}</option>`).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SECTION 5: SPEAKING & COMMUNICATIVE COMPETENCE (15 MARKS) ==================== -->
+        <div id="examSec5" class="academic-card rounded-2xl p-6 sm:p-8 space-y-5">
+          <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-amber-700">Section 5 · Cambridge B1 Preliminary & IELTS-Inspired Oral Assessment</span>
+              <h3 class="text-xl font-extrabold text-slate-900">SPEAKING AND COMMUNICATIVE COMPETENCE</h3>
+            </div>
+            <span class="bg-amber-600 text-white text-xs font-extrabold px-3 py-1 rounded-lg">Total: 15 Marks</span>
+          </div>
+          <p class="text-xs text-slate-600">
+            Administered orally with your English teacher (or prepare written speaking notes below before your oral interview). Evaluated across Fluency, Vocabulary, Grammatical Accuracy, Pronunciation, and Coherence (3 marks each = 15 marks).
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-1.5">
+              <h4 class="font-extrabold text-amber-900 uppercase">Part 1 · Personal Questions (3–4 mins)</h4>
+              <ul class="list-disc pl-4 space-y-1 text-slate-800">
+                <li>How would you describe your personality to a new classmate?</li>
+                <li>What do you usually do after school, and what are you working on this term?</li>
+                <li>Tell me about a hobby or habit you used to have when you were younger.</li>
+                <li>What are your short-term plans for this weekend and your long-term goals?</li>
+              </ul>
+            </div>
+            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 space-y-1.5">
+              <h4 class="font-extrabold text-blue-900 uppercase">Part 2 · Picture Comparison (3 mins)</h4>
+              <p class="text-slate-800">Compare two visual situations:</p>
+              <p class="text-slate-700"><strong>Photo A:</strong> Students collaborating in a lively, crowded city library.<br><strong>Photo B:</strong> A teenager reading peacefully alone under a tree in a quiet park.</p>
+              <p class="text-blue-900 font-semibold mt-1">Describe what you see, compare the atmospheres using contrast linkers (<em>However, In contrast</em>), and explain which place you prefer for studying.</p>
+            </div>
+            <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 space-y-1.5">
+              <h4 class="font-extrabold text-purple-900 uppercase">Part 3 · Extended Discussion (4 mins)</h4>
+              <p class="text-slate-800 font-semibold">Topic: Do introverts and extroverts need each other in school projects?</p>
+              <ul class="list-disc pl-4 space-y-1 text-slate-700">
+                <li>What are the advantages of working with quiet, careful planners?</li>
+                <li>How do outgoing, talkative teammates help a group succeed?</li>
+                <li>Give a specific example from your own school experience.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-slate-700 mb-1">Optional Student Oral Preparation Notes (Not auto-graded; scored by teacher rubric):</label>
+            <textarea rows="3" ${disAttr} oninput="setExamAns('speakingNotes', this.value)" placeholder="Jot down key adjectives, linkers, and examples you plan to use during your speaking test..."
+              class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs sm:text-sm">${escapeHtml(state.examAnswers.speakingNotes || '')}</textarea>
+          </div>
+        </div>
+      `;
+
+      updateExamCompletionCount();
+      updateExamWordCounts();
+    }
+
+    function setExamAns(key, val) {
+      state.examAnswers[key] = val;
+      saveState();
+      updateExamCompletionCount();
+    }
+
+    function updateExamCompletionCount() {
+      const el = document.getElementById('examCompletionCount');
+      if (!el) return;
+      const answered = Object.values(state.examAnswers).filter(v => String(v || '').trim().length > 0).length;
+      el.textContent = `${answered} / 48 items answered`;
+    }
+
+    function updateExamWordCounts() {
+      const w1 = (state.examAnswers.w1 || '').trim();
+      const w2 = (state.examAnswers.w2 || '').trim();
+      const c1 = document.getElementById('w1WordCount');
+      const c2 = document.getElementById('w2WordCount');
+      if (c1) c1.textContent = `${w1 ? w1.split(/\s+/).length : 0} words`;
+      if (c2) c2.textContent = `${w2 ? w2.split(/\s+/).length : 0} words`;
+    }
+
+    function scrollToExamSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* ---------- WEB SPEECH API AUDIO PLAYER FOR LISTENING SECTION ---------- */
+    function playListeningTrack(trackKey) {
+      if (!('speechSynthesis' in window)) {
+        alert('Browser speech synthesis is unavailable. Ask your teacher to read the script from the Teacher Portal.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const scriptText = EXAM_DATA.listening[`${trackKey}Script`];
+      const utter = new SpeechSynthesisUtterance(scriptText);
+      utter.lang = 'en-GB';
+      utter.rate = 0.94;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopListeningAudio() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    /* ---------- SCORING ENGINE (100 MARKS) ---------- */
+    function calculateExamScores() {
+      let readingScore = 0;
+      EXAM_DATA.reading.task1Questions.forEach(q => {
+        if ((state.examAnswers[q.id] || '').toUpperCase() === q.ans) readingScore += 1;
+      });
+      EXAM_DATA.reading.task2Items.forEach(item => {
+        if ((state.examAnswers[item.id] || '').toUpperCase() === item.ans) readingScore += 1;
+      });
+      EXAM_DATA.reading.task3Statements.forEach(st => {
+        if ((state.examAnswers[st.id] || '').toUpperCase() === st.ans) readingScore += 1;
+      });
+      EXAM_DATA.reading.task4Questions.forEach(q => {
+        const userAns = (state.examAnswers[q.id] || '').trim().toLowerCase().replace(/[.,!?]/g, '');
+        if (q.ans.includes(userAns)) readingScore += 1;
+      });
+
+      let uoeScore = 0;
+      EXAM_DATA.useOfEnglish.task1Gaps.forEach(g => {
+        if ((state.examAnswers[g.id] || '').toUpperCase() === g.ans) uoeScore += 1;
+      });
+      EXAM_DATA.useOfEnglish.task2Gaps.forEach(g => {
+        const userAns = (state.examAnswers[g.id] || '').trim().toLowerCase();
+        if (g.ans.includes(userAns)) uoeScore += 1;
+      });
+      EXAM_DATA.useOfEnglish.task3Items.forEach(item => {
+        const userAns = (state.examAnswers[item.id] || '').trim().toLowerCase();
+        if (item.ans.includes(userAns)) uoeScore += 1;
+      });
+      EXAM_DATA.useOfEnglish.task4Items.forEach(item => {
+        const userAns = (state.examAnswers[item.id] || '').trim().toLowerCase().replace(/[.,!?]/g, '');
+        if (item.ans.includes(userAns)) uoeScore += 1;
+      });
+      EXAM_DATA.useOfEnglish.task5Items.forEach(item => {
+        const userAns = (state.examAnswers[item.id] || '').trim().toLowerCase().replace(/[.,!?]/g, '');
+        if (item.ans.includes(userAns)) uoeScore += 1;
+      });
+
+      let listeningScore = 0;
+      EXAM_DATA.listening.task1Questions.forEach(q => {
+        if ((state.examAnswers[q.id] || '').toUpperCase() === q.ans) listeningScore += 2;
+      });
+      EXAM_DATA.listening.task2Notes.forEach(n => {
+        const userAns = (state.examAnswers[n.id] || '').trim().toLowerCase().replace(/[.,!?]/g, '');
+        if (n.ans.includes(userAns)) listeningScore += 1;
+      });
+      EXAM_DATA.listening.task3Speakers.forEach(sp => {
+        if ((state.examAnswers[sp.id] || '').toUpperCase() === sp.ans) listeningScore += 1;
+      });
+
+      const w1Total = Object.values(state.writing1Rubric).reduce((a, b) => a + Number(b), 0);
+      const w2Total = Object.values(state.writing2Rubric).reduce((a, b) => a + Number(b), 0);
+      const writingScore = (state.examAnswers.w1 || state.examAnswers.w2) ? (w1Total + w2Total) : 0;
+
+      const speakingScore = Object.values(state.speakingRubric).reduce((a, b) => a + Number(b), 0);
+      const total = readingScore + uoeScore + writingScore + listeningScore + speakingScore;
+
+      let bandLabel = 'Requires Additional Support';
+      if (total >= 90) bandLabel = 'Outstanding B1 Performance';
+      else if (total >= 80) bandLabel = 'Very Good';
+      else if (total >= 70) bandLabel = 'B1 Achieved';
+      else if (total >= 60) bandLabel = 'Developing B1 Skills';
+      else if (total >= 50) bandLabel = 'Needs Further Practice';
+
+      return { readingScore, uoeScore, writingScore, listeningScore, speakingScore, total, bandLabel };
+    }
+
+    function submitFormalExam() {
+      state.examSubmitted = true;
+      saveState();
+      switchMainView('report');
+    }
+
+    /* ---------- VIEW 4: STUDENT PERFORMANCE & REVISION REPORT ---------- */
+    function renderStudentReport() {
+      const container = document.getElementById('studentReportContainer');
+      const scores = calculateExamScores();
+      const totalRevQuestions = REVISION_MODULES.reduce((acc, m) => acc + m.quiz.length, 0);
+      const doneRev = Object.keys(state.revisionCompleted).length;
+
+      container.innerHTML = `
+        <div class="academic-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-blue-700">Colegio San Tarsicio · Individual Diagnostic & B1 Proficiency Report</span>
+              <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Student Performance Report: Matías Gómez</h2>
+              <p class="text-xs text-slate-600">Grade: 7th Grade · Target Level: CEFR B1 · Revision Lab Completion: <strong>${doneRev}/${totalRevQuestions}</strong></p>
+            </div>
+            <div class="bg-slate-900 text-white rounded-2xl px-5 py-3 text-center">
+              <p class="text-[11px] uppercase text-slate-400 font-bold">Overall Exam Score</p>
+              <p class="text-3xl font-extrabold text-amber-400">${state.examSubmitted ? scores.total : '--'} <span class="text-sm text-slate-300">/ 100</span></p>
+              <p class="text-xs font-bold text-cyan-300">${state.examSubmitted ? scores.bandLabel : 'Submit Formal Exam to Calculate'}</p>
+            </div>
+          </div>
+
+          <!-- 100-Mark Section Breakdown Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 rounded-tl-xl">Skill / Component</th>
+                  <th class="p-3">Max Marks</th>
+                  <th class="p-3">Matías's Score</th>
+                  <th class="p-3 rounded-tr-xl">Assessment & Competency Notes</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-3 font-bold">1. Reading Comprehension</td>
+                  <td class="p-3">20</td>
+                  <td class="p-3 font-extrabold text-blue-700">${state.examSubmitted ? scores.readingScore : 'Pending'}</td>
+                  <td class="p-3 text-slate-600">PET Multiple Choice, Description Matching, IELTS True/False/Not Given & Short Answer (max 3 words).</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold">2. Use of English</td>
+                  <td class="p-3">25</td>
+                  <td class="p-3 font-extrabold text-indigo-700">${state.examSubmitted ? scores.uoeScore : 'Pending'}</td>
+                  <td class="p-3 text-slate-600">MC Cloze, Open Cloze, Word Formation, PET Transformations (gerunds/collocations) & Error Correction.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold">3. Writing (Tasks 1 & 2)</td>
+                  <td class="p-3">20</td>
+                  <td class="p-3 font-extrabold text-purple-700">${state.examSubmitted ? scores.writingScore : 'Pending'}</td>
+                  <td class="p-3 text-slate-600">Rubric-assessed: Descriptive Paragraph (10m) + 3-Part Narrative Story (10m). Adjust rubric in Teacher Portal.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold">4. Listening Comprehension</td>
+                  <td class="p-3">20</td>
+                  <td class="p-3 font-extrabold text-emerald-700">${state.examSubmitted ? scores.listeningScore : 'Pending'}</td>
+                  <td class="p-3 text-slate-600">Interview Multiple Choice (10m), Cocora Valley Note Completion (5m) & Speaker Matching (5m).</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold">5. Speaking & Communicative Competence</td>
+                  <td class="p-3">15</td>
+                  <td class="p-3 font-extrabold text-amber-700">${state.examSubmitted ? scores.speakingScore : 'Pending'}</td>
+                  <td class="p-3 text-slate-600">Oral rubric across Fluency, Vocabulary, Grammar, Pronunciation & Coherence (Teacher-administered).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Qualitative Strengths & Targeted Revision Plan -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-1.5">
+              <h3 class="font-extrabold text-emerald-900">✅ Demonstrated Notebook & Exam Strengths</h3>
+              <ul class="list-disc pl-4 space-y-1 text-slate-800">
+                <li><strong>Reading Inference:</strong> Strong ability to identify main ideas and justify reading profile matches (e.g., Tom & Raj mystery overlap in Term 1).</li>
+                <li><strong>Vocabulary & Gerund Patterns:</strong> Good grasp of positive personality traits and <em>by + V-ing</em> method expressions (<em>by standing, by turning</em>).</li>
+                <li><strong>Creative Narrative Arc:</strong> Clear sense of story progression from Exposition through Action to Resolution.</li>
+              </ul>
+            </div>
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-1.5">
+              <h3 class="font-extrabold text-amber-900">🎯 Priority Topics Requiring Ongoing Revision</h3>
+              <ul class="list-disc pl-4 space-y-1 text-slate-800">
+                <li><strong>Tense & Stative Verb Control:</strong> Keep Present Simple for stative verbs (<em>don’t believe</em>) and irregular past forms (<em>kept, met, told</em>).</li>
+                <li><strong>Wh- Question Auxiliaries:</strong> Include <em>did / do / does</em> when asking about the object of a sentence (<em>Who did you call?</em>).</li>
+                <li><strong>Cohesion & Pronoun Case:</strong> Use object pronouns after prepositions (<em>without her</em>) and check comma placement after linkers (<em>However, / Moreover,</em>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="downloadStudentExamPDF()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer">
+              📥 Download Exam Paper (PDF)
+            </button>
+            <button onclick="resetExamAttempt()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl cursor-pointer">
+              🔄 Retake Formal Assessment
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function resetExamAttempt() {
+      if (!confirm('Reset formal examination answers so Matías can take the exam again?')) return;
+      state.examSubmitted = false;
+      state.examAnswers = {};
+      saveState();
+      switchMainView('exam');
+    }
+
+    /* ---------- VIEW 5: TEACHER ANSWER KEY, SCRIPTS, RUBRICS & PDF EXPORT ---------- */
+    function openTeacherGate() {
+      if (state.teacherUnlocked) {
+        switchMainView('teacher');
+        return;
+      }
+      document.getElementById('teacherGateModal').classList.remove('hidden');
+    }
+
+    function verifyTeacherPin() {
+      const val = document.getElementById('teacherPinInput').value.trim();
+      if (val === 'TEACHER2026') {
+        state.teacherUnlocked = true;
+        document.getElementById('teacherPinError').classList.add('hidden');
+        document.getElementById('teacherGateModal').classList.add('hidden');
+        saveState();
+        switchMainView('teacher');
+      } else {
+        document.getElementById('teacherPinError').classList.remove('hidden');
+      }
+    }
+
+    function renderTeacherPortal() {
+      const container = document.getElementById('teacherPortalContainer');
+      const scores = calculateExamScores();
+
+      container.innerHTML = `
+        <div class="academic-card rounded-2xl p-6 sm:p-8 space-y-6 border-t-4 border-t-amber-500">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">Confidential Teacher Resource</span>
+              <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Teacher Answer Key, Listening Scripts & Analytic Rubrics</h2>
+              <p class="text-xs text-slate-600">Colegio San Tarsicio · Grade 7 B1 Assessment for Matías Gómez</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="downloadTeacherKeyPDF()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl shadow cursor-pointer">
+                📥 Download Teacher Answer Key (PDF)
+              </button>
+              <button onclick="downloadStudentExamPDF()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow cursor-pointer">
+                📥 Download Student Exam (PDF)
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Rubric Scorer for Writing & Speaking (35 Marks) -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-slate-900">🎛️ Teacher Rubric Grader (Writing 20m + Speaking 15m)</h3>
+              <span class="text-xs font-extrabold text-blue-800">Current Total Exam Score: ${scores.total} / 100 (${scores.bandLabel})</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+              <!-- Writing Task 1 Rubric -->
+              <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <p class="font-extrabold text-purple-900">Writing Task 1: Descriptive Paragraph (Max 10)</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <label>Content (0–3): <input type="number" min="0" max="3" value="${state.writing1Rubric.content}" onchange="updateRubric('writing1Rubric','content',this.value)" class="w-14 border rounded px-1.5 py-0.5 font-bold" /></label>
+                  <label>Comm. Ach. (0–3): <input type="number" min="0" max="3" value="${state.writing1Rubric.comm}" onchange="updateRubric('writing1Rubric','comm',this.value)" class="w-14 border rounded px-1.5 py-0.5 font-bold" /></label>
+                  <label>Organisation (0–2): <input type="number" min="0" max="2" value="${state.writing1Rubric.org}" onchange="updateRubric('writing1Rubric','org',this.value)" class="w-14 border rounded px-1.5 py-0.5 font-bold" /></label>
+                  <label>Language (0–2): <input type="number" min="0" max="2" value="${state.writing1Rubric.lang}" onchange="updateRubric('writing1Rubric','lang',this.value)" class="w-14 border rounded px-1.5 py-0.5 font-bold" /></label>
+                </div>
+                <p class="text-[11px] text-slate-600 bg-slate-50 p-2 rounded"><strong>Student Response:</strong> ${escapeHtml(state.examAnswers.w1 || 'No response entered yet.')}</p>
+              </div>
+
+              <!-- Writing Task 2 Rubric -->
+              <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <p class="font-extrabold text-blue-900">Writing Task 2: Narrative Story (Max 10)</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <label>Content (0–3): <input type="number" min="0" max="3" value="${state.writing2Rubric.content}" onchange="updateRubric('writing2Rubric','content',this.value)" class="w-14 border rounded px-1.5 py-0.5 font-bold" /></label>
+                  <label>Comm. Ach. (0–3): <input type="number" min="0" max="3" value="${state.writing2Rubric.comm}" onchange="updateRubric('writing2Rubric','comm',this.value)" class="w-14 border rounded px-1.5 py-0.5 font-bold" /></label>
+                  <label>Organisation (0–2): <input type="number" min="0" max="2" value="${state.writing2Rubric.org}" onchange="updateRubric('writing2Rubric','org',this.value)" class="w-14 border rounded px-1.5 py-0.5 font-bold" /></label>
+                  <label>Language (0–2): <input type="number" min="0" max="2" value="${state.writing2Rubric.lang}" onchange="updateRubric('writing2Rubric','lang',this.value)" class="w-14 border rounded px-1.5 py-0.5 font-bold" /></label>
+                </div>
+                <p class="text-[11px] text-slate-600 bg-slate-50 p-2 rounded"><strong>Student Response:</strong> ${escapeHtml(state.examAnswers.w2 || 'No response entered yet.')}</p>
+              </div>
+
+              <!-- Speaking Rubric -->
+              <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2">
+                <p class="font-extrabold text-amber-900">Section 5: Speaking Assessment (Max 15)</p>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <label>Fluency (0–3): <input type="number" min="0" max="3" value="${state.speakingRubric.fluency}" onchange="updateRubric('speakingRubric','fluency',this.value)" class="w-12 border rounded px-1 py-0.5 font-bold" /></label>
+                  <label>Vocabulary (0–3): <input type="number" min="0" max="3" value="${state.speakingRubric.vocab}" onchange="updateRubric('speakingRubric','vocab',this.value)" class="w-12 border rounded px-1 py-0.5 font-bold" /></label>
+                  <label>Grammar (0–3): <input type="number" min="0" max="3" value="${state.speakingRubric.grammar}" onchange="updateRubric('speakingRubric','grammar',this.value)" class="w-12 border rounded px-1 py-0.5 font-bold" /></label>
+                  <label>Pronunc. (0–3): <input type="number" min="0" max="3" value="${state.speakingRubric.pron}" onchange="updateRubric('speakingRubric','pron',this.value)" class="w-12 border rounded px-1 py-0.5 font-bold" /></label>
+                  <label class="col-span-2">Coherence & Answer Dev. (0–3): <input type="number" min="0" max="3" value="${state.speakingRubric.coherence}" onchange="updateRubric('speakingRubric','coherence',this.value)" class="w-12 border rounded px-1 py-0.5 font-bold" /></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Complete Answer Key -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
+              <h4 class="font-extrabold text-blue-900 uppercase">Section 1: Reading Answer Key (20 Marks)</h4>
+              <p><strong>Task 1 (Multiple Choice):</strong> 1. B · 2. A · 3. B · 4. A · 5. B</p>
+              <p><strong>Task 2 (Matching):</strong> 1. B · 2. D · 3. A · 4. E · 5. C</p>
+              <p><strong>Task 3 (T/F/NG):</strong> 1. TRUE · 2. FALSE · 3. FALSE · 4. NOT GIVEN · 5. TRUE</p>
+              <p><strong>Task 4 (Short Answer):</strong> 1. Andean spectacled bear · 2. Glasses · 3. Over ninety percent · 4. Wild fruits / palm hearts / bromeliads · 5. Local farmers</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
+              <h4 class="font-extrabold text-indigo-900 uppercase">Section 2: Use of English Answer Key (25 Marks)</h4>
+              <p><strong>Task 1 (MC Cloze):</strong> 1. B (arrived) · 2. C (of) · 3. C (were walking) · 4. B (such as) · 5. D (walking) · 6. A (at) · 7. B (leaves) · 8. A (is presenting)</p>
+              <p><strong>Task 2 (Open Cloze):</strong> 1. used · 2. would · 3. in · 4. one · 5. by · 6. will</p>
+              <p><strong>Task 3 (Word Formation):</strong> 1. helpful · 2. exhausted · 3. picturesque · 4. Luckily</p>
+              <p><strong>Task 4 (Transformations):</strong> 1. intention of missing · 2. good at solving · 3. she · 4. instead of taking</p>
+              <p><strong>Task 5 (Error Correction):</strong> 1. doesn’t believe · 2. before going · 3. was playing</p>
+            </div>
+          </div>
+
+          <!-- Listening Scripts & Key -->
+          <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-3 text-xs">
+            <h4 class="font-extrabold text-emerald-950 uppercase">Section 4: Listening Answer Key & Full Teacher Audio Scripts (20 Marks)</h4>
+            <p><strong>Task 1 Key (2m each):</strong> 1. B · 2. A · 3. B · 4. B · 5. C | <strong>Task 2 Key:</strong> 1. Andes · 2. 60 · 3. misty · 4. riding horses · 5. yellow-eared parrot | <strong>Task 3 Key:</strong> 1. C · 2. A · 3. B · 4. D · 5. E</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="bg-white p-3 rounded-lg border border-emerald-200 whitespace-pre-line"><strong>Track 1 Script:</strong>\n${EXAM_DATA.listening.task1Script}</div>
+              <div class="bg-white p-3 rounded-lg border border-emerald-200 whitespace-pre-line"><strong>Track 2 Script:</strong>\n${EXAM_DATA.listening.task2Script}</div>
+              <div class="bg-white p-3 rounded-lg border border-emerald-200 whitespace-pre-line"><strong>Track 3 Script:</strong>\n${EXAM_DATA.listening.task3Script}</div>
+            </div>
+          </div>
+
+          <!-- Suggested Remedial Activities -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-xs space-y-1.5">
+            <h4 class="font-extrabold text-amber-950 uppercase">📌 Suggested Remedial & Consolidation Activities for Matías</h4>
+            <ul class="list-disc pl-4 space-y-1 text-slate-800">
+              <li><strong>Activity 1 (Stative vs. Dynamic Verb Sort):</strong> Contrast 10 pairs of temporary actions (<em>this term, these days</em>) with stative verbs (<em>believe, know, prefer</em>) to eliminate *-ing on stative verbs.</li>
+              <li><strong>Activity 2 (PET Transformation Cards):</strong> Drill <em>intend to + V</em> ↔ <em>have no intention of + V-ing</em> and <em>good/bad at + V-ing</em> using flashcards from Notebook p. 9.</li>
+              <li><strong>Activity 3 (3-Paragraph Story Checklist):</strong> Before submitting any story, verify: (1) Title + 3 paragraphs, (2) object pronouns after prepositions (<em>without her/him</em>), and (3) comma after sentence-initial linkers.</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateRubric(group, key, val) {
+      state[group][key] = Number(val) || 0;
+      saveState();
+      renderTeacherPortal();
+    }
+
+    /* ==========================================================================
+       6. CLIENT-SIDE REAL PDF GENERATORS (STUDENT EXAM & TEACHER KEY)
+       ========================================================================== */
+    function downloadStudentExamPDF() {
+      const staging = document.getElementById('pdfExportStaging');
+      staging.classList.remove('hidden');
+      staging.innerHTML = `
+        <div style="font-family: Arial, sans-serif; color: #0f172a; padding: 20px; font-size: 11px; line-height: 1.45;">
+          <div style="border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px;">
+            <p style="margin:0; font-size: 10px; font-weight: bold; color: #1d4ed8;">COLEGIO SAN TARSICIO · ENGLISH DEPARTMENT · 7TH GRADE (CEFR B1)</p>
+            <h1 style="margin: 4px 0; font-size: 18px;">MATÍAS GÓMEZ – B1 ENGLISH PROFICIENCY ASSESSMENT</h1>
+            <p style="margin:0; font-size: 11px;"><strong>Student:</strong> Matías Gómez &nbsp;|&nbsp; <strong>Grade:</strong> 7th Grade &nbsp;|&nbsp; <strong>Total Marks:</strong> 100 &nbsp;|&nbsp; <strong>Time:</strong> 120–150 mins</p>
+          </div>
+          <h2 style="font-size: 13px; background: #eff6ff; padding: 5px 8px;">SECTION 1 – READING COMPREHENSION (20 MARKS)</h2>
+          <p><strong>Task 1 (5 marks):</strong> ${EXAM_DATA.reading.task1Text}</p>
+          ${EXAM_DATA.reading.task1Questions.map(q => `<p style="margin:4px 0;"><strong>${q.q}</strong><br>${q.options.join(' &nbsp;&nbsp; ')}</p>`).join('')}
+          <p style="margin-top:8px;"><strong>Task 2 – Matching (5 marks):</strong> Match 1–5 with A–E.</p>
+          ${EXAM_DATA.reading.task2Options.map(o => `<p style="margin:2px 0;"><strong>${o.code}. ${o.title}:</strong> ${o.desc}</p>`).join('')}
+          ${EXAM_DATA.reading.task2Items.map(i => `<p style="margin:2px 0;">${i.prompt} [ ___ ]</p>`).join('')}
+          <p style="margin-top:8px;"><strong>Tasks 3 & 4 (10 marks):</strong> ${EXAM_DATA.reading.task3Text}</p>
+          <p><em>Task 3 (True / False / Not Given):</em></p>
+          ${EXAM_DATA.reading.task3Statements.map(s => `<p style="margin:2px 0;">${s.stmt} → ______________</p>`).join('')}
+          <p><em>Task 4 (Short Answer – NO MORE THAN THREE WORDS):</em></p>
+          ${EXAM_DATA.reading.task4Questions.map(q => `<p style="margin:2px 0;">${q.q} _________________________</p>`).join('')}
+
+          <h2 style="font-size: 13px; background: #eef2ff; padding: 5px 8px; margin-top: 14px;">SECTION 2 – USE OF ENGLISH (25 MARKS)</h2>
+          <p><strong>Task 1 – Multiple-Choice Cloze (8 marks):</strong></p>
+          ${EXAM_DATA.useOfEnglish.task1Gaps.map((g, i) => `<p style="margin:2px 0;">${i+1}. ${g.before} ______ ${g.after} (${g.options.join(' / ')})</p>`).join('')}
+          <p><strong>Task 2 – Open Cloze (ONE word, 6 marks):</strong></p>
+          ${EXAM_DATA.useOfEnglish.task2Gaps.map((g, i) => `<p style="margin:2px 0;">${i+1}. ${g.before} __________ ${g.after}</p>`).join('')}
+          <p><strong>Task 3 – Word Formation (4 marks):</strong></p>
+          ${EXAM_DATA.useOfEnglish.task3Items.map(it => `<p style="margin:2px 0;">${it.prompt} → ______________</p>`).join('')}
+          <p><strong>Task 4 – Sentence Transformation (4 marks):</strong></p>
+          ${EXAM_DATA.useOfEnglish.task4Items.map(it => `<p style="margin:2px 0;">${it.orig}<br>${it.prompt}</p>`).join('')}
+          <p><strong>Task 5 – Error Correction (3 marks):</strong></p>
+          ${EXAM_DATA.useOfEnglish.task5Items.map(it => `<p style="margin:2px 0;">${it.wrong} → _________________________</p>`).join('')}
+
+          <h2 style="font-size: 13px; background: #f5f3ff; padding: 5px 8px; margin-top: 14px;">SECTION 3 – WRITING (20 MARKS)</h2>
+          <p><strong>Task 1 (10 marks):</strong> Write a 100–120 word descriptive paragraph about (A) an inspiring person, (B) a special place, or (C) an interesting animal/environment.</p>
+          <div style="border:1px solid #94a3b8; height: 95px; margin-bottom: 8px; padding: 6px;">${escapeHtml(state.examAnswers.w1 || '')}</div>
+          <p><strong>Task 2 (10 marks):</strong> Write a 100–120 word 3-part story starting with: <em>"When I opened my backpack on the train, I realized it wasn't mine."</em></p>
+          <div style="border:1px solid #94a3b8; height: 105px; margin-bottom: 8px; padding: 6px;">${escapeHtml(state.examAnswers.w2 || '')}</div>
+
+          <h2 style="font-size: 13px; background: #ecfdf5; padding: 5px 8px; margin-top: 14px;">SECTION 4 – LISTENING (20 MARKS) & SECTION 5 – SPEAKING (15 MARKS)</h2>
+          ${EXAM_DATA.listening.task1Questions.map(q => `<p style="margin:2px 0;">${q.q} (${q.options.join(' / ')})</p>`).join('')}
+          ${EXAM_DATA.listening.task2Notes.map(n => `<p style="margin:2px 0;">${n.label} _______________</p>`).join('')}
+          <p><strong>Speaking Part 1–3 (15 marks):</strong> Personal Questions · Picture Comparison (Crowded Library vs. Quiet Park) · Extended Discussion on Introverts & Extroverts.</p>
+        </div>
+      `;
+      html2pdf().set({
+        margin: 10,
+        filename: 'Matias_Gomez_B1_English_Proficiency_Exam.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(staging).save().then(() => {
+        staging.classList.add('hidden');
+        staging.innerHTML = '';
+      });
+    }
+
+    function downloadTeacherKeyPDF() {
+      const staging = document.getElementById('pdfExportStaging');
+      staging.classList.remove('hidden');
+      staging.innerHTML = `
+        <div style="font-family: Arial, sans-serif; color: #0f172a; padding: 20px; font-size: 11px; line-height: 1.45;">
+          <div style="border-bottom: 2px solid #b45309; padding-bottom: 10px; margin-bottom: 14px;">
+            <p style="margin:0; font-size: 10px; font-weight: bold; color: #b45309;">COLEGIO SAN TARSICIO · CONFIDENTIAL TEACHER ANSWER KEY & RUBRICS</p>
+            <h1 style="margin: 4px 0; font-size: 18px;">TEACHER ANSWER KEY – MATÍAS GÓMEZ B1 ASSESSMENT</h1>
+          </div>
+          <h3 style="font-size: 13px;">1. READING COMPREHENSION KEY (20 MARKS)</h3>
+          <p><strong>Task 1:</strong> 1. B | 2. A | 3. B | 4. A | 5. B (1 mark each)</p>
+          <p><strong>Task 2:</strong> 1. B | 2. D | 3. A | 4. E | 5. C (1 mark each)</p>
+          <p><strong>Task 3:</strong> 1. TRUE | 2. FALSE | 3. FALSE | 4. NOT GIVEN | 5. TRUE (1 mark each)</p>
+          <p><strong>Task 4:</strong> 1. Andean spectacled bear | 2. Glasses | 3. Over ninety percent | 4. Wild fruits / palm hearts / bromeliads | 5. Local farmers</p>
+
+          <h3 style="font-size: 13px; margin-top:10px;">2. USE OF ENGLISH KEY (25 MARKS)</h3>
+          <p><strong>Task 1:</strong> 1. B (arrived) | 2. C (of) | 3. C (were walking) | 4. B (such as) | 5. D (walking) | 6. A (at) | 7. B (leaves) | 8. A (is presenting)</p>
+          <p><strong>Task 2:</strong> 1. used | 2. would | 3. in | 4. one | 5. by | 6. will</p>
+          <p><strong>Task 3:</strong> 1. helpful | 2. exhausted | 3. picturesque | 4. Luckily</p>
+          <p><strong>Task 4:</strong> 1. intention of missing | 2. good at solving | 3. she | 4. instead of taking</p>
+          <p><strong>Task 5:</strong> 1. doesn’t believe | 2. before going | 3. was playing</p>
+
+          <h3 style="font-size: 13px; margin-top:10px;">3. LISTENING KEY & SCRIPTS (20 MARKS)</h3>
+          <p><strong>Task 1 (2m each):</strong> 1. B | 2. A | 3. B | 4. B | 5. C</p>
+          <p><strong>Task 2 (1m each):</strong> 1. Andes | 2. 60 | 3. misty | 4. riding horses | 5. yellow-eared parrot</p>
+          <p><strong>Task 3 (1m each):</strong> 1. C | 2. A | 3. B | 4. D | 5. E</p>
+          <p style="background:#f8fafc; padding:8px; border:1px solid #cbd5e1; white-space:pre-line;"><strong>Scripts:</strong>\n[Track 1] ${EXAM_DATA.listening.task1Script}\n\n[Track 2] ${EXAM_DATA.listening.task2Script}\n\n[Track 3] ${EXAM_DATA.listening.task3Script}</p>
+
+          <h3 style="font-size: 13px; margin-top:10px;">4. ANALYTIC RUBRICS (WRITING 20M + SPEAKING 15M)</h3>
+          <p><strong>Writing Tasks 1 & 2 (10 marks each):</strong> Content (0–3), Communicative Achievement (0–3), Organisation (0–2), Language (0–2).</p>
+          <p><strong>Speaking Assessment (15 marks):</strong> Fluency (0–3), Vocabulary (0–3), Grammatical Accuracy (0–3), Pronunciation (0–3), Coherence & Answer Development (0–3).</p>
+        </div>
+      `;
+      html2pdf().set({
+        margin: 10,
+        filename: 'Teacher_Answer_Key_Matias_Gomez_B1.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(staging).save().then(() => {
+        staging.classList.add('hidden');
+        staging.innerHTML = '';
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.onload = function () {
+      loadState();
+      updateHeaderTelemetry();
+      switchMainView(state.activeView || 'curriculum');
+    };
+  </script>
+</body>
+</html>
